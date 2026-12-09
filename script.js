@@ -36,16 +36,46 @@
     });
   });
 
-  // Toggle detail panel (tombol dengan data-toggle="id-panel")
+  // Toggle detail panel dengan efek liquid fill (tombol dengan data-toggle="id-panel")
   document.querySelectorAll('[data-toggle]').forEach(function (btn) {
     var panel = document.getElementById(btn.getAttribute('data-toggle'));
     if (!panel) return;
+    var closeTimer = null;
+    // Pecah paragraf jadi kata-kata (untuk blur-in bertahap) dan beri urutan ke baris daftar
+    var words = 0;
+    panel.querySelectorAll('.details-pad p').forEach(function (p) {
+      var parts = p.textContent.trim().split(/\s+/);
+      p.textContent = '';
+      parts.forEach(function (w, i) {
+        var s = document.createElement('span');
+        s.className = 'bw';
+        s.style.setProperty('--i', words++);
+        s.textContent = w;
+        p.appendChild(s);
+        if (i < parts.length - 1) p.appendChild(document.createTextNode(' '));
+      });
+    });
+    panel.querySelectorAll('.details-pad dl > *').forEach(function (el, i) {
+      el.style.setProperty('--i', Math.min(words, 22) + i * 2);
+    });
+    function refresh() { if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh(); }
     btn.addEventListener('click', function () {
-      var show = panel.hidden;
-      panel.hidden = !show;
+      var show = !panel.classList.contains('open');
+      clearTimeout(closeTimer);
+      if (show) {
+        panel.hidden = false;
+        void panel.offsetHeight; // paksa reflow supaya transisi jalan
+        panel.classList.add('open');
+      } else {
+        panel.classList.remove('open');
+        // sembunyikan penuh setelah cairan surut & panel menutup
+        closeTimer = setTimeout(function () {
+          if (!panel.classList.contains('open')) panel.hidden = true;
+        }, 900);
+      }
       btn.setAttribute('aria-expanded', show);
       btn.textContent = show ? 'Hide details' : 'Project details';
-      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+      setTimeout(refresh, 900);
     });
   });
 
@@ -117,10 +147,7 @@
   if (skillBars && !reduceMotion && 'IntersectionObserver' in window) {
     skillBars.classList.add('armed');
     var barObs = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) {
-        skillBars.classList.add('in');
-        barObs.disconnect();
-      }
+      skillBars.classList.toggle('in', entries[0].isIntersecting);
     }, { threshold: 0.3 });
     barObs.observe(skillBars);
   }
@@ -159,6 +186,7 @@
   // GSAP + ScrollTrigger: word-by-word heading reveal
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     if (lenis) {
       lenis.on('scroll', ScrollTrigger.update);
@@ -230,7 +258,7 @@
         { yPercent: 110, opacity: 0 },
         {
           yPercent: 0, opacity: 1, duration: 0.65, ease: 'power3.out', stagger: 0.055,
-          scrollTrigger: { trigger: h, start: 'top 86%', once: true }
+          scrollTrigger: { trigger: h, start: 'top 86%', end: 'bottom 8%', toggleActions: 'play reverse play reverse' }
         }
       );
     });
@@ -439,19 +467,45 @@
     });
   }
 
+  // Parallax: elemen bergerak dengan kecepatan beda dari scroll (hero, foto, gambar proyek)
+  function initParallax() {
+    if (reduceMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    var k = window.innerWidth < 640 ? 0.5 : 1; // lebih halus di HP
+    function par(sel, from, to, trigger, start, end, scrub) {
+      var el = document.querySelector(sel);
+      var trg = document.querySelector(trigger);
+      if (!el || !trg) return;
+      gsap.fromTo(el, { '--py': from }, {
+        '--py': to, ease: 'none',
+        scrollTrigger: { trigger: trg, start: start, end: end, scrub: scrub }
+      });
+    }
+    // Hero: foto naik lebih cepat, teks lebih lambat -> kesan berlapis
+    par('.portrait-card', '0px', (-80 * k) + 'px', '#home', 'top top', 'bottom top', 0.6);
+    par('.hero-text', '0px', (36 * k) + 'px', '#home', 'top top', 'bottom top', 0.6);
+    // Gambar proyek unggulan bergeser di dalam bingkainya
+    par('.work-feature .shot img', '-7%', '7%', '.work-feature', 'top bottom', 'bottom top', true);
+  }
+
   // Semua animasi halaman (Motion, Vanta, bintang, Rough Notation, Lottie) dimulai lewat startPage()
   function startPage() {
+    initParallax();
     // Motion: card entrance & hover animations
     if (typeof Motion !== 'undefined') {
       var animate = Motion.animate;
       var inView = Motion.inView;
       var stagger = Motion.stagger;
+      var canHover = !window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
       // Card entrance animations
-      document.querySelectorAll('.project, .work').forEach(function (card) {
+      document.querySelectorAll('.project, .work, .quote-card').forEach(function (card) {
         card.style.opacity = '0';
         inView(card, function () {
           animate(card, { opacity: [0, 1], y: [24, 0] }, { duration: 0.6, easing: [0.22, 1, 0.36, 1] });
+          // saat keluar layar: sembunyikan lagi, supaya animasi masuk berulang di scroll berikutnya
+          return function () {
+            animate(card, { opacity: 0, y: 24 }, { duration: 0.3, easing: 'ease-in' });
+          };
         }, { amount: 0.15 });
       });
 
@@ -463,14 +517,19 @@
         items.forEach(function (item) { item.style.opacity = '0'; });
         inView(list, function () {
           animate(items, { opacity: [0, 1], y: [14, 0] }, { duration: 0.45, delay: stagger(0.06), easing: [0.22, 1, 0.36, 1] });
+          return function () {
+            animate(items, { opacity: 0, y: 14 }, { duration: 0.25, easing: 'ease-in' });
+          };
         }, { amount: 0.2 });
       });
 
       document.querySelectorAll('.skill-card').forEach(function (card) {
         card.addEventListener('mouseenter', function () {
+          if (!canHover) return;
           animate(card, { y: -3 }, { duration: 0.2, easing: 'ease-out' });
         });
         card.addEventListener('mouseleave', function () {
+          if (!canHover) return;
           animate(card, { y: 0 }, { duration: 0.2, easing: 'ease-out' });
         });
       });
@@ -479,10 +538,12 @@
       document.querySelectorAll('.project, .work').forEach(function (card) {
         var img = card.querySelector('.shot img');
         card.addEventListener('mouseenter', function () {
+          if (!canHover) return;
           animate(card, { y: -4 }, { duration: 0.25, easing: [0.22, 1, 0.36, 1] });
           if (img) animate(img, { scale: 1.03 }, { duration: 0.4, easing: [0.22, 1, 0.36, 1] });
         });
         card.addEventListener('mouseleave', function () {
+          if (!canHover) return;
           animate(card, { y: 0 }, { duration: 0.25, easing: [0.22, 1, 0.36, 1] });
           if (img) animate(img, { scale: 1 }, { duration: 0.4, easing: [0.22, 1, 0.36, 1] });
         });
@@ -490,18 +551,22 @@
 
       document.querySelectorAll('.btn').forEach(function (button) {
         button.addEventListener('mouseenter', function () {
+          if (!canHover) return;
           animate(button, { scale: 1.02, y: -1 }, { duration: 0.18, easing: 'ease-out' });
         });
         button.addEventListener('mouseleave', function () {
+          if (!canHover) return;
           animate(button, { scale: 1, y: 0 }, { duration: 0.18, easing: 'ease-out' });
         });
       });
 
       document.querySelectorAll('.log li, .contacts li').forEach(function (item) {
         item.addEventListener('mouseenter', function () {
+          if (!canHover) return;
           animate(item, { x: 4 }, { duration: 0.2, easing: 'ease-out' });
         });
         item.addEventListener('mouseleave', function () {
+          if (!canHover) return;
           animate(item, { x: 0 }, { duration: 0.2, easing: 'ease-out' });
         });
       });
@@ -533,13 +598,17 @@
     if (starCanvas && starCanvas.getContext) {
       var sctx = starCanvas.getContext('2d');
       var stars = [];
-      var starCount = 150;
+      var starCount = window.innerWidth < 640 ? 90 : 150;
+      var lastStarW = 0;
 
       function resizeStars() {
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         starCanvas.width = window.innerWidth * dpr;
         starCanvas.height = window.innerHeight * dpr;
         sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // Di HP, resize terjadi saat address bar naik/turun: cukup ubah ukuran kanvas, jangan acak ulang bintang
+        if (stars.length && window.innerWidth === lastStarW) return;
+        lastStarW = window.innerWidth;
         stars = [];
         for (var i = 0; i < starCount; i++) {
           stars.push({
@@ -557,13 +626,17 @@
 
       function drawStars(t) {
         sctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        var scrollY = window.pageYOffset || 0;
+        var viewH = window.innerHeight;
         for (var i = 0; i < stars.length; i++) {
           var st = stars[i];
           st.y -= st.drift;
-          if (st.y < -4) st.y = window.innerHeight + 4;
+          if (st.y < -4) st.y = viewH + 4;
+          // parallax: bintang besar (dekat) bergeser lebih jauh daripada bintang kecil (jauh)
+          var py = (((st.y - scrollY * st.r * 0.07) % viewH) + viewH) % viewH;
           var alpha = st.a * (0.55 + 0.45 * Math.sin(t * st.speed + st.phase));
           sctx.beginPath();
-          sctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          sctx.arc(st.x, py, st.r, 0, Math.PI * 2);
           sctx.fillStyle = 'rgba(' + st.tint + ',' + alpha.toFixed(3) + ')';
           sctx.fill();
         }
@@ -577,23 +650,34 @@
 
     // Rough Notation word highlights on scroll
     if (typeof RoughNotation !== 'undefined' && 'IntersectionObserver' in window) {
+      var rnMap = new WeakMap();
       var rnObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            var el = entry.target;
-            var type = el.getAttribute('data-rn') || 'highlight';
-            var color = el.getAttribute('data-color') || 'rgba(75, 58, 120, 0.16)';
-            var annotation = RoughNotation.annotate(el, {
+          var el = entry.target;
+          var type = el.getAttribute('data-rn') || 'highlight';
+
+          // Highlight: marker CSS (lihat style.css), cukup toggle class
+          if (type === 'highlight') {
+            el.classList.toggle('is-on', entry.isIntersecting);
+            return;
+          }
+
+          // Underline & box: coretan tangan Rough Notation
+          var annotation = rnMap.get(el);
+          if (!annotation) {
+            annotation = RoughNotation.annotate(el, {
               type: type,
-              color: color,
-              strokeWidth: 2,
-              padding: [2, 5],
-              animationDuration: 900,
+              color: el.getAttribute('data-color') || '#ffffff',
+              strokeWidth: type === 'box' ? 1.8 : 2.4,
+              padding: type === 'box' ? [4, 9] : [2, 4],
+              iterations: 2,
+              animationDuration: 1000,
               multiline: true
             });
-            annotation.show();
-            rnObserver.unobserve(el);
+            rnMap.set(el, annotation);
           }
+          if (entry.isIntersecting) annotation.show();
+          else annotation.hide();
         });
       }, { threshold: 0.4 });
 
