@@ -10,9 +10,22 @@
   <meta name="theme-color" content="#050507">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  </noscript>
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function () {
+      var d = document.documentElement, n = navigator, q = location.search;
+      d.classList.add('js');
+      // Mode ringan untuk HP / perangkat sentuh / RAM kecil. Paksa: ?lite atau ?full
+      var weak = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || innerWidth <= 860 ||
+        (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4);
+      if ((weak && q.indexOf('full') < 0) || q.indexOf('lite') >= 0) d.classList.add('lite');
+    })();
+  </script>
 </head>
 
 <body>
@@ -336,8 +349,6 @@
     <p>Made with curiosity and creativity.</p>
     <a class="top-link" href="#home">Back to top ↑</a>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>

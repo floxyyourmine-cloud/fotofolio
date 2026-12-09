@@ -3,6 +3,13 @@
   var toggle = document.querySelector('.menu-btn');
   var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Mode ringan (HP / perangkat lemah): ditentukan di <head>
+  var LITE = document.documentElement.classList.contains('lite');
+  function loadScript(src, cb) {
+    var s = document.createElement('script');
+    s.src = src; s.onload = cb; s.onerror = function () { };
+    document.head.appendChild(s);
+  }
 
   // Fallback gambar: kalau file gagal dimuat (404/path salah), pakai placeholder
   var INLINE_PH = 'data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -162,7 +169,7 @@
 
   // Lenis smooth scroll
   var lenis = null;
-  if (typeof Lenis !== 'undefined') {
+  if (!LITE && typeof Lenis !== 'undefined') {
     lenis = new Lenis({
       duration: 1.15,
       easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
@@ -178,6 +185,19 @@
         if (target) {
           e.preventDefault();
           lenis.scrollTo(target, { offset: -64 });
+        }
+      });
+    });
+  } else {
+    // Mode ringan: scroll native + animasi anchor bawaan browser
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        var id = anchor.getAttribute('href');
+        if (!id || id === '#') return;
+        var target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 64, behavior: 'smooth' });
         }
       });
     });
@@ -274,7 +294,7 @@
     var stEl = document.getElementById('pl-status');
     var kickEl = document.getElementById('pl-kicker');
     var cv = document.getElementById('pl-canvas');
-    var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+    var ctx = !LITE && cv && cv.getContext ? cv.getContext('2d') : null;
     var finished = false, running = true, prog = 0, spawning = true;
     var W = 0, H = 0, cx = 0, cy = 0, maxR = 1, stars = [], drops = [], ripples = [], nextDrop = 0;
     var TAU = Math.PI * 2;
@@ -411,13 +431,13 @@
       addRipple(cx, cy, true, 0);
       addRipple(cx, cy, true, 260);
       addRipple(cx, cy, true, 520);
-      scramble(layers, 'Complete', 800);
-      scramble(stEl, 'Welcome to Portfolio Finza', 900);
-      setTimeout(finish, 1500);
+      scramble(layers, 'Complete', LITE ? 300 : 800);
+      scramble(stEl, 'Welcome to Portfolio Finza', LITE ? 350 : 900);
+      setTimeout(finish, LITE ? 450 : 1500);
     }
 
     function count() {
-      var DURATION = 2800, start = null, lastV = 0;
+      var DURATION = LITE ? 1000 : 2800, start = null, lastV = 0;
       function frame(ts) {
         if (start === null) start = ts;
         var t = Math.min((ts - start) / DURATION, 1);
@@ -442,8 +462,8 @@
     requestAnimationFrame(drawBg);
 
     root.classList.add('ready');
-    scramble(kickEl, 'Portfolio Finza', 900);
-    scramble(layers, 'Loading', 1000, function () {
+    scramble(kickEl, 'Portfolio Finza', LITE ? 350 : 900);
+    scramble(layers, 'Loading', LITE ? 350 : 1000, function () {
       root.classList.add('go');
       count();
     });
@@ -462,14 +482,14 @@
         document.body.classList.remove('page-in');
         armHeadings();
         if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
-      }, 1600);
-      setTimeout(function () { if (heroReveal) heroReveal(); }, 450);
+      }, LITE ? 700 : 1600);
+      setTimeout(function () { if (heroReveal) heroReveal(); }, LITE ? 150 : 450);
     });
   }
 
   // Parallax: elemen bergerak dengan kecepatan beda dari scroll (hero, foto, gambar proyek)
   function initParallax() {
-    if (reduceMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    if (LITE || reduceMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
     var k = window.innerWidth < 640 ? 0.5 : 1; // lebih halus di HP
     function par(sel, from, to, trigger, start, end, scrub) {
       var el = document.querySelector(sel);
@@ -572,25 +592,30 @@
       });
     }
 
-    // Vanta.js FOG deep-space nebula background
-    if (typeof VANTA !== 'undefined' && VANTA.FOG) {
-      try {
-        VANTA.FOG({
-          el: '#vanta-bg',
-          mouseControls: true,
-          touchControls: true,
-          gyroControls: false,
-          minHeight: 200,
-          minWidth: 200,
-          highlightColor: 0x36363e,
-          midtoneColor: 0x1a1a20,
-          lowlightColor: 0x0a0a0d,
-          baseColor: 0x040406,
-          blurFactor: 0.65,
-          speed: 0.9,
-          zoom: 1.1
+    // Vanta.js FOG deep-space nebula background (berat: hanya di desktop, dimuat on-demand)
+    if (!LITE) {
+      loadScript('https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js', function () {
+        loadScript('https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js', function () {
+          if (typeof VANTA === 'undefined' || !VANTA.FOG) return;
+          try {
+            VANTA.FOG({
+              el: '#vanta-bg',
+              mouseControls: true,
+              touchControls: false,
+              gyroControls: false,
+              minHeight: 200,
+              minWidth: 200,
+              highlightColor: 0x36363e,
+              midtoneColor: 0x1a1a20,
+              lowlightColor: 0x0a0a0d,
+              baseColor: 0x040406,
+              blurFactor: 0.65,
+              speed: 0.9,
+              zoom: 1.1
+            });
+          } catch (e) { }
         });
-      } catch (e) { }
+      });
     }
 
     // Twinkling cosmic starfield overlay
@@ -598,7 +623,8 @@
     if (starCanvas && starCanvas.getContext) {
       var sctx = starCanvas.getContext('2d');
       var stars = [];
-      var starCount = window.innerWidth < 640 ? 90 : 150;
+      var starCount = LITE ? 45 : (window.innerWidth < 640 ? 90 : 150);
+      var lastStarFrame = 0;
       var lastStarW = 0;
 
       function resizeStars() {
@@ -625,8 +651,13 @@
       }
 
       function drawStars(t) {
+        if (LITE) {
+          // ~30fps di mode ringan: lewati frame yang terlalu cepat
+          if (t - lastStarFrame < 33) { requestAnimationFrame(drawStars); return; }
+          lastStarFrame = t;
+        }
         sctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        var scrollY = window.pageYOffset || 0;
+        var scrollY = LITE ? 0 : (window.pageYOffset || 0);
         var viewH = window.innerHeight;
         for (var i = 0; i < stars.length; i++) {
           var st = stars[i];

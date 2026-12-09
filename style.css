@@ -2338,3 +2338,83 @@ nav a:active {
     opacity: 0
   }
 }
+
+/* ===== Mode ringan (HP / perangkat lemah, mis. Helio G70) ===== */
+html.lite {
+  --glass-bg: linear-gradient(135deg, rgba(40, 40, 50, .86) 0%, rgba(24, 24, 30, .84) 100%);
+  --glass-shadow: 0 8px 22px rgba(0, 0, 0, .42), inset 0 1px 1px rgba(255, 255, 255, .22)
+}
+
+/* backdrop-filter adalah beban GPU terbesar di HP: matikan semuanya */
+.lite *,
+.lite *::before,
+.lite *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important
+}
+
+/* bar menu & pil kaca: pakai warna padat transparan sebagai pengganti blur */
+.lite .brand,
+.lite nav,
+.lite .menu-btn {
+  background: linear-gradient(135deg, rgba(52, 52, 64, .8), rgba(26, 26, 34, .78));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .4), inset 0 1px 1px rgba(255, 255, 255, .3)
+}
+
+.lite .nav {
+  box-shadow: none
+}
+
+/* latar nebula statis menggantikan Vanta (WebGL) */
+.lite #vanta-bg {
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 15%, rgba(70, 70, 92, .38), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 60%, rgba(54, 54, 72, .32), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 40% 100%, rgba(40, 40, 56, .35), transparent 70%),
+    #040406
+}
+
+.lite .pl-canvas {
+  display: none
+}
+
+/* hindari filter blur di banyak elemen: cukup fade + geser */
+.lite .details .bw,
+.lite .details dl>*,
+.lite .work-feature .details.open .bw,
+.lite .work-feature .details.open dl>* {
+  filter: none !important
+}
+
+/* liquid fill versi ringan: 2 lapis, gelombang statis, tanpa gelembung & kilau */
+.lite .liquid .l3,
+.lite .liquid i,
+.lite .liquid::after {
+  display: none
+}
+
+.lite .liquid .l1::before,
+.lite .liquid .l2::before {
+  animation: none;
+  transform: scaleY(1);
+  transition: none
+}
+
+.lite .work-feature .details.open .liquid .l1::before,
+.lite .work-feature .details.open .liquid .l2::before {
+  transform: scaleY(1)
+}
+
+.lite .portrait-card,
+.lite .hero-text {
+  will-change: auto
+}
+
+.lite .work-feature .details {
+  box-shadow: none !important
+}
+
+.lite .highlight-glow,
+.lite .rn-target[data-rn="highlight"] {
+  text-shadow: none
+}
