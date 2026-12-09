@@ -1011,7 +1011,8 @@ h1 {
 #journey>div:not(.section-aside),
 #contact>div:not(.section-aside),
 .section-aside,
-.project {
+.project,
+.work {
   background: var(--glass-bg);
   backdrop-filter: blur(32px) saturate(190%) brightness(1.06);
   -webkit-backdrop-filter: blur(32px) saturate(190%) brightness(1.06);
@@ -1471,7 +1472,8 @@ h3 {
   #journey>div:not(.section-aside),
   #contact>div:not(.section-aside),
   .section-aside,
-  .project {
+  .project,
+  .work {
     border-radius: 20px;
     padding: 20px
   }
@@ -1558,7 +1560,7 @@ h3 {
   }
 }
 
-/* hover membesar sedikit (hanya laptop dan PC dengan mouse atau trackpad) */
+/* hover membesar sedikit (hanya laptop/PC dengan mouse atau trackpad) */
 @media (hover:hover) and (pointer:fine) {
 
   .btn,
@@ -1644,5 +1646,163 @@ h3 {
 
   .preloader {
     display: none !important
+  }
+}
+
+/* ===== Showcase: karya, kreasi, prestasi ===== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px
+}
+
+.chip {
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .16);
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color .15s, background .15s, border-color .15s
+}
+
+.chip:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, .34)
+}
+
+.chip.is-on {
+  color: #08080a;
+  background: var(--ink);
+  border-color: var(--ink)
+}
+
+.chip:focus-visible,
+.work .btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px
+}
+
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  min-width: 0
+}
+
+.work[hidden] {
+  display: none
+}
+
+.work h3 {
+  font-size: 1.25rem;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  margin: 0
+}
+
+.work p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.55
+}
+
+.work .tags {
+  margin: 6px 0 0
+}
+
+.work-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px
+}
+
+.work-type {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--accent-soft);
+  border: 1px solid rgba(255, 255, 255, .22);
+  padding: 3px 12px;
+  border-radius: 999px
+}
+
+.work-state {
+  font-size: .8rem;
+  color: var(--muted)
+}
+
+.work.is-slot {
+  background: transparent;
+  box-shadow: none;
+  border: 1px dashed rgba(255, 255, 255, .26)
+}
+
+.work.is-slot h3 {
+  color: #d4d4da
+}
+
+.work-feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 0 clamp(20px, 4vw, 44px);
+  padding: clamp(18px, 2.6vw, 28px);
+  align-items: center
+}
+
+.work-feature .work-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start
+}
+
+.work-feature .project-head {
+  align-items: center
+}
+
+.work-feature h3 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  letter-spacing: -.03em
+}
+
+.work-feature .details {
+  grid-column: 1 / -1
+}
+
+.showcase-empty {
+  margin: 20px 0 0;
+  color: var(--muted)
+}
+
+@media (max-width: 900px) {
+  .showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+@media (max-width: 640px) {
+  .showcase {
+    grid-template-columns: 1fr
+  }
+
+  .work-feature {
+    grid-template-columns: 1fr;
+    gap: 18px
   }
 }

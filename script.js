@@ -36,17 +36,43 @@
     });
   });
 
-  // Project details toggle
-  var btn = document.getElementById('details-btn');
-  var panel = document.getElementById('details');
-  btn.addEventListener('click', function () {
-    var show = panel.hidden;
-    panel.hidden = !show;
-    btn.setAttribute('aria-expanded', show);
-    btn.textContent = show ? 'Hide details' : 'Project details';
-    if (typeof ScrollTrigger !== 'undefined') {
-      ScrollTrigger.refresh();
-    }
+  // Toggle detail panel (tombol dengan data-toggle="id-panel")
+  document.querySelectorAll('[data-toggle]').forEach(function (btn) {
+    var panel = document.getElementById(btn.getAttribute('data-toggle'));
+    if (!panel) return;
+    btn.addEventListener('click', function () {
+      var show = panel.hidden;
+      panel.hidden = !show;
+      btn.setAttribute('aria-expanded', show);
+      btn.textContent = show ? 'Hide details' : 'Project details';
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    });
+  });
+
+  // Filter showcase (Web / Game / Kreasi / Prestasi)
+  var chips = document.querySelectorAll('.chip[data-filter]');
+  var works = document.querySelectorAll('#showcase .work');
+  var emptyMsg = document.getElementById('showcase-empty');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', on);
+      });
+      var shown = 0;
+      works.forEach(function (w) {
+        var ok = f === 'all' || w.getAttribute('data-cat') === f;
+        w.hidden = !ok;
+        if (ok) {
+          shown++;
+          w.style.opacity = '1';
+        }
+      });
+      if (emptyMsg) emptyMsg.hidden = shown > 0;
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    });
   });
 
   // Active nav indicator
@@ -422,7 +448,7 @@
       var stagger = Motion.stagger;
 
       // Card entrance animations
-      document.querySelectorAll('.project').forEach(function (card) {
+      document.querySelectorAll('.project, .work').forEach(function (card) {
         card.style.opacity = '0';
         inView(card, function () {
           animate(card, { opacity: [0, 1], y: [24, 0] }, { duration: 0.6, easing: [0.22, 1, 0.36, 1] });
@@ -450,7 +476,7 @@
       });
 
       // Hover animations using Motion.animate
-      document.querySelectorAll('.project').forEach(function (card) {
+      document.querySelectorAll('.project, .work').forEach(function (card) {
         var img = card.querySelector('.shot img');
         card.addEventListener('mouseenter', function () {
           animate(card, { y: -4 }, { duration: 0.25, easing: [0.22, 1, 0.36, 1] });

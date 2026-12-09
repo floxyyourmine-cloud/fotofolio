@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Finza — Web Designer &amp; Developer</title>
   <meta name="description"
-    content="Portfolio Finza (Fin), lulusan SMK dengan 1 tahun pengalaman kerja yang suka desain web dan pemrograman. Juga sedang mengembangkan game RPG Echoes of the Abyss.">
+    content="Portfolio Finza (Fin), lulusan SMK dengan 1 tahun pengalaman kerja yang suka desain web dan pemrograman. Kumpulan karya, kreasi, dan prestasi: web, game, desain, dan lainnya.">
   <meta name="theme-color" content="#050507">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@
       <nav id="menu" aria-label="Navigasi utama">
         <a href="#home">Home</a>
         <a href="#about">About</a>
-        <a href="#projects">Game</a>
+        <a href="#projects">Karya</a>
         <a href="#journey">Journey</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -88,8 +88,8 @@
           <div class="portrait-wrap" id="portrait-wrap">
             <img class="portrait" src="assets/fin.png"
               alt="Foto Fin memakai kacamata hitam dan jaket hitam, menoleh ke samping" width="616" height="1024">
-            <img class="portrait portrait-alt" src="assets/fin-alt.png" alt="" aria-hidden="true"
-              width="616" height="1024" onerror="this.remove()">
+            <img class="portrait portrait-alt" src="assets/fin-alt.png" alt="" aria-hidden="true" width="616"
+              height="1024" onerror="this.remove()">
             <span class="portrait-lens" aria-hidden="true"></span>
           </div>
           <figcaption>Finza (Fin) · Web Designer &amp; Developer</figcaption>
@@ -110,7 +110,8 @@
         <p>Gw paling suka ngulik. Rasa penasaran gw tinggi, jadi tiap nemu hal baru, gw pengen <span class="rn-target"
             data-rn="underline" data-color="#ffffff">tau cara kerjanya dan nyoba bikin sendiri</span>.</p>
         <p>Gw suka desain web dan pemrograman, mulai dari nyusun tampilan yang rapi sampai bikin interaksinya terasa
-          hidup. Di luar itu, gw juga lagi bikin game sendiri, bisa dilihat di bagian Game.</p>
+          hidup. Di luar itu, gw juga bikin game, desain, dan kreasi lain. Semuanya bisa dilihat di bagian Karya &amp;
+          Prestasi.</p>
         <div class="skills-grid" aria-label="Fokus keahlian">
           <div class="skill-card"><strong>Web Design</strong><span>Merancang tata letak, warna, dan tipografi yang rapi
               dan enak dilihat.</span></div>
@@ -153,93 +154,132 @@
 
     <section id="projects" class="section wide wrap">
       <div class="wide-head">
-        <span class="section-num">02 / GAME PROJECT</span>
-        <h2>Game Project</h2>
-        <p class="section-sub">Selain web, gw juga bikin game sendiri sebagai tempat belajar dan bereksperimen.</p>
+        <span class="section-num">02 / SHOWCASE</span>
+        <h2>Karya &amp; Prestasi</h2>
+        <p class="section-sub">Tempat gw naruh semua hasil ngulik: proyek web, game, kreasi desain, sampai pencapaian.
+        </p>
       </div>
-      <article class="project">
-        <!-- Ganti src/alt dengan screenshot asli, mis. assets/echoes-1.jpg -->
-        <div class="shot"><img src="assets/project-placeholder.svg" data-fallback="assets/project-placeholder.svg"
-            alt="Placeholder screenshot Echoes of the Abyss, belum ada screenshot asli" width="1600" height="900"
-            loading="lazy"></div>
-        <div class="project-info">
-          <div class="project-head">
-            <div id="lottie-feature" class="lottie-feature" aria-hidden="true"></div>
-            <div>
-              <h3>Echoes of the Abyss</h3>
-              <p class="meta">RPG / Game Development &nbsp;|&nbsp; Status: In development</p>
+
+      <div class="filters" role="group" aria-label="Filter karya">
+        <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" class="chip" data-filter="web" aria-pressed="false">Web</button>
+        <button type="button" class="chip" data-filter="game" aria-pressed="false">Game</button>
+        <button type="button" class="chip" data-filter="kreasi" aria-pressed="false">Kreasi</button>
+        <button type="button" class="chip" data-filter="prestasi" aria-pressed="false">Prestasi</button>
+      </div>
+
+      <div class="showcase" id="showcase">
+        <!-- ===== Cara nambah karya: salin satu <article class="work"> di bawah, ubah data-cat
+             (web / game / kreasi / prestasi), judul, deskripsi, dan tag. ===== -->
+
+        <article class="work work-feature" data-cat="game">
+          <div class="shot"><img src="assets/project-placeholder.svg" data-fallback="assets/project-placeholder.svg"
+              alt="Placeholder screenshot Echoes of the Abyss, belum ada screenshot asli" width="1600" height="900"
+              loading="lazy"></div>
+          <div class="work-body">
+            <div class="work-top"><span class="work-type">Game</span><span class="work-state">In development</span>
             </div>
-          </div>
-          <div>
+            <div class="project-head">
+              <div id="lottie-feature" class="lottie-feature" aria-hidden="true"></div>
+              <h3>Echoes of the Abyss</h3>
+            </div>
+            <p>Game RPG yang gw kembangkan sendiri. Jadi tempat belajar mekanik, cerita, dan antarmuka dari ide
+              orisinal.</p>
             <ul class="tags" aria-label="Tag proyek">
               <li>RPG</li>
               <li>Solo Dev</li>
               <li>Original Lore</li>
-              <li>In Development</li>
             </ul>
-            <p>Echoes of the Abyss adalah game RPG yang sedang gw kembangkan sendiri. Proyek ini jadi tempat gw belajar,
-              <span class="rn-target" data-rn="box" data-color="#ffffff">bereksperimen</span>, dan mengembangkan ide
-              menjadi sebuah game.
-            </p>
-            <button class="btn" aria-expanded="false" aria-controls="details" id="details-btn">Project details</button>
+            <button type="button" class="btn" aria-expanded="false" aria-controls="details-echoes"
+              data-toggle="details-echoes">Project details</button>
           </div>
-        </div>
-        <div class="game-focus">
-          <span class="section-num">FOKUS DI GAME INI</span>
-          <div class="skills-grid" aria-label="Fokus pengembangan game">
-            <div class="skill-card"><strong>Game Mechanics</strong><span>Merancang combat, progresi, dan loop gameplay
-                RPG.</span></div>
-            <div class="skill-card"><strong>World &amp; Narrative</strong><span>Membangun lore, karakter, dan atmosfer
-                dunia game.</span></div>
-            <div class="skill-card"><strong>Scripting &amp; Systems</strong><span>Implementasi logika game yang modular
-                dan rapi.</span></div>
-            <div class="skill-card"><strong>UI &amp; Player Feel</strong><span>Menyusun antarmuka, feedback, dan polish
-                visual.</span></div>
+          <div id="details-echoes" class="details" hidden>
+            <p>Echoes of the Abyss is an RPG game currently being developed by Finza. The project is a personal game
+              development journey focused on building a game from an original idea.</p>
+            <dl>
+              <dt>Genre</dt>
+              <dd>RPG</dd>
+              <dt>Developer</dt>
+              <dd>Finza</dd>
+              <dt>Status</dt>
+              <dd>In development</dd>
+              <dt>Link</dt>
+              <dd class="todo">Belum ada demo publik. Link ditambahkan di sini nanti.</dd>
+            </dl>
           </div>
-        </div>
-        <div id="details" class="details" hidden>
-          <p>Echoes of the Abyss is an RPG game currently being developed by Finza. The project is a personal game
-            development journey focused on building a game from an original idea.</p>
-          <dl>
-            <dt>Genre</dt>
-            <dd>RPG</dd>
-            <dt>Developer</dt>
-            <dd>Finza</dd>
-            <dt>Status</dt>
-            <dd>In development</dd>
-            <dt>Link</dt>
-            <dd class="todo">Belum ada demo publik. Link ditambahkan di sini nanti.</dd>
-          </dl>
-        </div>
-      </article>
+        </article>
+
+        <article class="work" data-cat="web">
+          <div class="work-top"><span class="work-type">Web</span><span class="work-state">2026</span></div>
+          <h3>Portfolio Finza</h3>
+          <p>Website yang lagi kamu buka. Dirancang dengan gaya liquid glass, animasi scroll, dan layout responsif.</p>
+          <ul class="tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>GSAP</li>
+          </ul>
+        </article>
+
+        <article class="work is-slot" data-cat="web">
+          <div class="work-top"><span class="work-type">Web</span><span class="work-state">Slot kosong</span></div>
+          <h3>Proyek web berikutnya</h3>
+          <p>Isi dengan website, landing page, atau aplikasi web yang pernah kamu bikin, lengkap dengan link demonya.
+          </p>
+        </article>
+
+        <article class="work is-slot" data-cat="kreasi">
+          <div class="work-top"><span class="work-type">Kreasi</span><span class="work-state">Slot kosong</span></div>
+          <h3>Desain &amp; kreasi lain</h3>
+          <p>Cocok buat UI design, ilustrasi, pixel art, aset game, video, atau eksperimen visual apa pun.</p>
+        </article>
+
+        <article class="work" data-cat="prestasi">
+          <div class="work-top"><span class="work-type">Prestasi</span><span class="work-state">Pengalaman</span></div>
+          <h3>1 Tahun Pengalaman Kerja</h3>
+          <p>Terjun langsung ke tugas nyata, kerja bareng tim, dan beradaptasi di lingkungan baru.</p>
+        </article>
+
+        <article class="work" data-cat="prestasi">
+          <div class="work-top"><span class="work-type">Prestasi</span><span class="work-state">Pendidikan</span></div>
+          <h3>Lulusan SMK</h3>
+          <p>Fondasi awal di dunia web design dan pemrograman sebelum lanjut ngulik secara mandiri.</p>
+        </article>
+
+        <article class="work is-slot" data-cat="prestasi">
+          <div class="work-top"><span class="work-type">Prestasi</span><span class="work-state">Slot kosong</span></div>
+          <h3>Sertifikat, lomba, penghargaan</h3>
+          <p>Tambahkan juara lomba, sertifikat kursus, atau pencapaian lain beserta tahunnya.</p>
+        </article>
+      </div>
+      <p class="showcase-empty" id="showcase-empty" hidden>Belum ada item di kategori ini.</p>
     </section>
 
     <section id="journey" class="section wrap">
       <div class="section-aside">
-        <span class="section-num">03 / GAME DEV LOG</span>
+        <span class="section-num">03 / JOURNEY</span>
         <h2>My Journey</h2>
-        <p class="section-sub">Catatan progres bertahap dari konsep awal hingga iterasi gameplay Echoes of the Abyss.
+        <p class="section-sub">Langkah demi langkah dari belajar, kerja, sampai bikin karya sendiri.
         </p>
       </div>
       <div>
         <p class="prose-p">Gw masih terus belajar dan ngembangin game sendiri. Setiap proyek selalu jadi kesempatan buat
           nyoba hal baru dan memahami lebih banyak tentang game development.</p>
-        <!-- dev-log: tambahkan entri <li><time>tanggal</time> catatan</li> di dalam <ul class="log"> -->
-        <ul class="log">
+        <!-- dev-log: tambahkan entri <li><time>tanggal</time> catatan</li> di dalam <ul class="log">
           <li>
-            <div class="log-meta"><time>Fase 01</time><span class="log-tag">Concept</span></div>
-            <strong>Fondasi Dunia &amp; Cerita Echoes of the Abyss</strong>
-            <p>Menyusun premis utama, struktur wilayah abyss, dan alur narasi awal sebagai arah pengembangan RPG.</p>
+            <div class="log-meta"><time>Tahap 01</time><span class="log-tag">Belajar</span></div>
+            <strong>Fondasi di SMK</strong>
+            <p>Mengenal dasar web design dan pemrograman, lalu mulai terbiasa ngulik sendiri.</p>
           </li>
           <li>
-            <div class="log-meta"><time>Fase 02</time><span class="log-tag">Prototype</span></div>
-            <strong>Eksperimen Mekanik &amp; Sistem Gameplay</strong>
-            <p>Menguji kontrol karakter, sistem interaksi, dan alur progresi pemain dari prototipe awal.</p>
+            <div class="log-meta"><time>Tahap 02</time><span class="log-tag">Kerja</span></div>
+            <strong>1 Tahun Pengalaman Kerja</strong>
+            <p>Mengerjakan tugas nyata, bekerja dengan tim, dan beradaptasi di lingkungan baru.</p>
           </li>
           <li>
-            <div class="log-meta"><time>Fase 03</time><span class="log-tag">Active</span></div>
-            <strong>Iterasi Visual, UI &amp; Polish Pengalaman Bermain</strong>
-            <p>Menyempurnakan rasa bermain, antarmuka, serta detail kecil agar dunia game terasa hidup.</p>
+            <div class="log-meta"><time>Tahap 03</time><span class="log-tag">Berkarya</span></div>
+            <strong>Web, Game, dan Kreasi Mandiri</strong>
+            <p>Membangun portfolio, mengembangkan game RPG, dan terus mencoba bentuk karya baru.</p>
           </li>
         </ul>
       </div>
