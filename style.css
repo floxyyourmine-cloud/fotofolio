@@ -1558,7 +1558,7 @@ h3 {
   }
 }
 
-/* hover membesar sedikit (hanya laptop/PC dengan mouse atau trackpad) */
+/* hover membesar sedikit (hanya laptop dan PC dengan mouse atau trackpad) */
 @media (hover:hover) and (pointer:fine) {
 
   .btn,
