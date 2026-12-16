@@ -15,7 +15,26 @@
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
   </noscript>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/01-base.css">
+  <link rel="stylesheet" href="css/02-preloader.css">
+  <link rel="stylesheet" href="css/03-preloader-anim.css">
+  <link rel="stylesheet" href="css/04-nav.css">
+  <link rel="stylesheet" href="css/05-hero.css">
+  <link rel="stylesheet" href="css/06-portrait.css">
+  <link rel="stylesheet" href="css/07-sections.css">
+  <link rel="stylesheet" href="css/08-showcase.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/09-journey-contact.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/10-quote-effects.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/11-details.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/12-liquid.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/13-lite.css">
+  <noscript>
+    <link rel="stylesheet" href="css/08-showcase.css">
+    <link rel="stylesheet" href="css/09-journey-contact.css">
+    <link rel="stylesheet" href="css/10-quote-effects.css">
+    <link rel="stylesheet" href="css/11-details.css">
+    <link rel="stylesheet" href="css/12-liquid.css">
+  </noscript>
   <script>
     (function () {
       var d = document.documentElement, n = navigator, q = location.search;
@@ -100,9 +119,10 @@
         <figure class="portrait-card">
           <div class="portrait-wrap" id="portrait-wrap">
             <img class="portrait" src="assets/fin.png"
-              alt="Foto Fin memakai kacamata hitam dan jaket hitam, menoleh ke samping" width="616" height="1024">
+              alt="Foto Fin memakai kacamata hitam dan jaket hitam, menoleh ke samping" width="616" height="1024"
+              decoding="async" fetchpriority="high">
             <img class="portrait portrait-alt" src="assets/fin-alt.png" alt="" aria-hidden="true" width="616"
-              height="1024" onerror="this.remove()">
+              height="1024" loading="lazy" decoding="async" onerror="this.remove()">
             <span class="portrait-lens" aria-hidden="true"></span>
           </div>
           <figcaption>Finza (Fin) · Web Designer &amp; Developer</figcaption>
@@ -188,7 +208,7 @@
         <article class="work work-feature" data-cat="game">
           <div class="shot"><img src="assets/project-placeholder.svg" data-fallback="assets/project-placeholder.svg"
               alt="Placeholder screenshot Echoes of the Abyss, belum ada screenshot asli" width="1600" height="900"
-              loading="lazy"></div>
+              loading="lazy" decoding="async"></div>
           <div class="work-body">
             <div class="work-top"><span class="work-type">Game</span><span class="work-state">In development</span>
             </div>
@@ -293,7 +313,8 @@
       <div>
         <p class="prose-p">Gw masih terus belajar dan ngembangin game sendiri. Setiap proyek selalu jadi kesempatan buat
           nyoba hal baru dan memahami lebih banyak tentang game development.</p>
-        <!-- dev-log: tambahkan entri <li><time>tanggal</time> catatan</li> di dalam <ul class="log">
+        <!-- dev-log: tambahkan entri <li><time>tanggal</time> catatan</li> di dalam <ul class="log"> -->
+        <ul class="log">
           <li>
             <div class="log-meta"><time>Tahap 01</time><span class="log-tag">Belajar</span></div>
             <strong>Fondasi di SMK</strong>
@@ -349,13 +370,15 @@
     <p>Made with curiosity and creativity.</p>
     <a class="top-link" href="#home">Back to top ↑</a>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/motion@11.15.0/dist/motion.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/scroll-fx.js" defer></script>
+  <script src="js/motion-fx.js" defer></script>
+  <script src="js/bg-starfield.js" defer></script>
+  <script src="js/lottie-data.js" defer></script>
+  <script src="js/extras.js" defer></script>
+  <script src="js/preloader-canvas.js" defer></script>
+  <script src="js/preloader.js" defer></script>
 </body>
 
 </html>

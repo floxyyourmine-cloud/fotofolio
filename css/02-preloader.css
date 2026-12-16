@@ -1,0 +1,88 @@
+/* Preloader cosmic loading */
+.preloader {
+  position: fixed; inset: 0; z-index: 250;
+  display: grid; place-items: center;
+  padding: var(--pad); overflow: hidden;
+  font-family: "Orbitron", var(--font);
+  background-color: #000;
+  background-image:
+    radial-gradient(ellipse at 28% 22%, #12141f 0%, rgba(18, 20, 31, 0) 55%),
+    radial-gradient(ellipse at 76% 82%, #0e0e1a 0%, rgba(14, 14, 26, 0) 55%),
+    radial-gradient(ellipse at center, #07070d 0%, #000 75%);
+  transition: opacity .65s ease, visibility .65s ease;
+}
+.preloader.done { opacity: 0; visibility: hidden; pointer-events: none }
+.pl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+
+.pl-center {
+  position: relative; z-index: 1;
+  width: min(94vw, 820px); text-align: center;
+  padding: 24px 12px; transition: opacity .6s ease;
+}
+.preloader:not(.ready) .pl-center { opacity: 0 }
+
+.pl-kicker {
+  font-size: 10px; letter-spacing: .5em; text-transform: uppercase;
+  color: #b9bcc6; margin-bottom: 26px;
+  animation: pl-fade 3.2s ease-in-out infinite;
+}
+
+.pl-title {
+  position: relative; display: inline-block; font-weight: 900;
+  font-size: clamp(26px, 9vw, 80px); letter-spacing: .08em; line-height: 1;
+  text-transform: uppercase; margin-right: -.08em; white-space: nowrap;
+}
+.pl-title span { display: block }
+.pl-base {
+  color: #fff; text-shadow: 0 0 8px #fff, 0 0 26px rgba(190, 215, 255, .6);
+  animation: pl-flicker 4.2s linear infinite, pl-fade 2.8s ease-in-out infinite;
+}
+.pl-outline, .pl-ghost { position: absolute; inset: 0; pointer-events: none; color: transparent }
+.pl-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, .9); animation: pl-fade 2.8s ease-in-out infinite reverse }
+.pl-ghost { -webkit-text-stroke: 1px rgba(200, 220, 255, .55); animation: pl-ghost 3.4s ease-in-out infinite }
+.pl-ghost.g2 { -webkit-text-stroke: 1px rgba(255, 255, 255, .3); animation: pl-ghost2 3.4s ease-in-out infinite }
+
+.pl-glitch { position: absolute; inset: 0; pointer-events: none; color: #fff; overflow: hidden }
+.pl-glitch.a { clip-path: inset(0 0 55% 0); text-shadow: -3px 0 rgba(255, 255, 255, .85); animation: pl-glitchA 3.1s steps(1, end) infinite }
+.pl-glitch.b { clip-path: inset(58% 0 0 0); text-shadow: 3px 0 rgba(180, 205, 255, .85); animation: pl-glitchB 2.6s steps(1, end) infinite }
+
+.pl-hud { transition: opacity .8s ease }
+.preloader:not(.go) .pl-hud { opacity: 0 }
+.pl-count {
+  margin-top: 30px; font-weight: 700; font-size: clamp(22px, 5.5vw, 38px);
+  letter-spacing: .14em; color: #fff; font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 6px #fff, 0 0 20px rgba(190, 215, 255, .6);
+}
+.pl-count small { font-size: .5em; opacity: .7; margin-left: .2em; letter-spacing: .1em }
+.pl-count #preloader-count { display: inline-block; min-width: 3.2ch; text-align: center }
+.pl-bar { width: min(300px, 64vw); height: 2px; margin: 16px auto 0; background: rgba(255, 255, 255, .15); position: relative; overflow: hidden }
+.pl-bar i { position: absolute; inset: 0; transform: scaleX(.01); transform-origin: left; will-change: transform; background: #fff; box-shadow: 0 0 8px #fff }
+.pl-rule { height: 1px; width: min(260px, 60vw); margin: 30px auto 14px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .8), transparent); position: relative; overflow: hidden }
+.pl-rule:after { content: ""; position: absolute; top: 0; left: -35%; width: 35%; height: 100%; background: #fff; box-shadow: 0 0 14px #fff; animation: pl-scan 2s ease-in-out infinite }
+.pl-status { font-size: 10px; letter-spacing: .34em; text-transform: uppercase; color: #b9bcc6; animation: pl-flickerSoft 5s linear infinite }
+.pl-dots:after { content: ""; animation: pl-dots 1.4s steps(4, end) infinite }
+.preloader.complete .pl-dots { display: none }
+
+.pl-ring, .pl-flash { position: absolute; pointer-events: none; opacity: 0 }
+.pl-ring {
+  left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax;
+  border: 2px solid rgba(255, 255, 255, .8); border-radius: 50%;
+  transform: scale(0); will-change: transform, opacity;
+}
+.pl-flash { inset: 0; background: radial-gradient(circle at center, rgba(255, 255, 255, .9), rgba(190, 215, 255, .25) 40%, transparent 70%) }
+.preloader.complete .pl-flash { animation: pl-flash 1s ease-out }
+.preloader.complete .pl-title { animation: pl-burst 1.2s ease-out }
+.preloader.complete .pl-count { animation: pl-countpop 1s ease-out }
+.preloader.complete .pl-bar i { animation: pl-barflash .5s steps(1, end) 3 }
+
+@property --pl-r { syntax: '<percentage>'; inherits: false; initial-value: 0% }
+.preloader.leave {
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--pl-r) - 5%), #000 var(--pl-r));
+  mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--pl-r) - 5%), #000 var(--pl-r));
+  animation: pl-reveal 1s cubic-bezier(.6, 0, .3, 1) forwards;
+}
+body.page-in header, body.page-in main, body.page-in footer {
+  transform-origin: 50% 50vh;
+  animation: pl-pagein 1.2s cubic-bezier(.2, .8, .2, 1) backwards;
+}

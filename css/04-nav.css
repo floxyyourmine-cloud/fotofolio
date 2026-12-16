@@ -1,0 +1,78 @@
+/* Navigasi pill liquid glass */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: transparent; border-bottom: 0; box-shadow: none;
+  padding-block: 8px; pointer-events: none;
+}
+.nav .brand, .nav nav, .nav .menu-btn { pointer-events: auto }
+.nav-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px }
+
+.brand, nav, .menu-btn {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .04) 52%, rgba(255, 255, 255, .09) 100%);
+  backdrop-filter: blur(22px) saturate(210%) brightness(1.12);
+  -webkit-backdrop-filter: blur(22px) saturate(210%) brightness(1.12);
+  border: 1px solid rgba(255, 255, 255, .24);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .38), inset 0 1px 1px rgba(255, 255, 255, .55), inset 0 -1px 1px rgba(255, 255, 255, .12), inset 0 0 24px rgba(255, 255, 255, .05);
+}
+
+.brand {
+  text-decoration: none; display: flex; align-items: baseline; gap: 10px;
+  padding: 8px 20px; border-radius: 999px;
+}
+.brand strong { font-size: 1.05rem; letter-spacing: -.01em; color: var(--ink) }
+.brand span { font-size: .82rem; color: var(--muted) }
+
+nav { display: flex; gap: 26px }
+nav a {
+  position: relative; text-decoration: none; font-size: .93rem;
+  border-radius: 999px; font-weight: 500; color: rgba(255, 255, 255, .72);
+  transform-origin: center;
+  transition: color .2s, background .2s, box-shadow .2s, scale .28s cubic-bezier(.22, 1, .36, 1);
+}
+nav a::before { display: none }
+nav a:hover { color: var(--ink) }
+nav a.active {
+  color: #fff; background: rgba(255, 255, 255, .16);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .5), inset 0 -1px 1px rgba(255, 255, 255, .1), 0 2px 12px rgba(255, 255, 255, .08);
+}
+nav a:active { scale: 1.12 }
+
+.menu-btn {
+  display: none; font: inherit; font-size: .9rem;
+  border-radius: 999px; padding: 0 18px; min-height: 40px;
+  color: var(--ink); cursor: pointer;
+}
+nav a:focus-visible, .menu-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+
+@media (min-width: 861px) {
+  nav { gap: 2px; padding: 6px; border-radius: 999px }
+  nav a { padding: 9px 20px }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover {
+    color: #fff; background: rgba(255, 255, 255, .13);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .45); scale: 1.16;
+  }
+  .brand:hover { scale: 1.05 }
+}
+
+@media (max-width: 860px) {
+  .menu-btn { display: inline-flex; align-items: center; border-radius: 999px }
+  nav {
+    display: none; position: absolute; top: 72px; left: var(--pad); right: var(--pad);
+    flex-direction: column; gap: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .17) 0%, rgba(255, 255, 255, .05) 55%, rgba(255, 255, 255, .1) 100%);
+    backdrop-filter: blur(26px) saturate(210%) brightness(1.12);
+    -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.12);
+    border: 1px solid rgba(255, 255, 255, .26); border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .65), inset 0 1px 1px rgba(255, 255, 255, .25);
+    padding: 8px;
+  }
+  nav.open { display: flex }
+  nav a { padding: 13px 16px; border-bottom: 0; border-radius: 16px }
+}
+
+@media (max-width: 480px) {
+  .brand span { display: none }
+}

@@ -1,0 +1,37 @@
+/* Detail proyek: panel & teks blur-in */
+.work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px }
+.details {
+  margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line);
+  max-width: 44em; color: var(--muted);
+}
+.details[hidden] { display: none }
+.details dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 16px; margin: 20px 0 0 }
+.details dt { color: var(--muted) }
+.details dd { margin: 0; color: var(--ink) }
+.details dd a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; word-break: break-all }
+@media (max-width: 480px) { .details dl { grid-template-columns: 1fr } }
+
+.work-feature .details {
+  --mk: 200, 212, 255; position: relative; display: grid; grid-template-rows: 0fr;
+  max-width: none; margin-top: 0; padding-top: 0;
+  border: 1px solid transparent; border-radius: 22px; overflow: hidden;
+  transition: grid-template-rows .9s cubic-bezier(.22, 1, .36, 1), margin-top .9s cubic-bezier(.22, 1, .36, 1), border-color .8s, box-shadow .8s;
+}
+.work-feature .details[hidden] { display: none }
+.work-feature .details.open {
+  grid-template-rows: 1fr; margin-top: 24px; border-color: rgba(var(--mk), .34);
+  box-shadow: 0 0 40px rgba(var(--mk), .12), inset 0 1px 1px rgba(255, 255, 255, .35);
+}
+.details-in { min-height: 0; overflow: hidden }
+.details-pad { position: relative; z-index: 2; padding: 26px clamp(18px, 3vw, 32px) }
+.details-pad p { margin: 0; max-width: 44em }
+
+.details .bw, .details dl>* {
+  opacity: 0; filter: blur(12px); transform: translateY(10px);
+  transition: opacity .3s ease, filter .3s ease, transform .3s ease;
+}
+.details .bw { display: inline-block }
+.work-feature .details.open .bw, .work-feature .details.open dl>* {
+  opacity: 1; filter: blur(0); transform: none;
+  transition: opacity .9s ease calc(.7s + var(--i, 0) * .035s), filter .9s ease calc(.7s + var(--i, 0) * .035s), transform .9s cubic-bezier(.22, 1, .36, 1) calc(.7s + var(--i, 0) * .035s);
+}

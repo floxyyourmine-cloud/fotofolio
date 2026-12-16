@@ -1,0 +1,92 @@
+/* Preloader keyframes */
+@keyframes pl-reveal {
+  0% { --pl-r: 0%; opacity: 1 }
+  85% { opacity: 1 }
+  100% { --pl-r: 150%; opacity: 0 }
+}
+
+@keyframes pl-pagein {
+  0% { transform: scale(1.05); opacity: 0 }
+  100% { transform: none; opacity: 1 }
+}
+
+@keyframes pl-flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100%, 80%, 82% { opacity: 1 }
+  20%, 24%, 55% { opacity: .25 }
+  21% { opacity: .8 }
+  56% { opacity: .4 }
+  81% { opacity: .5 }
+}
+
+@keyframes pl-flickerSoft {
+  0%, 90%, 100%, 94% { opacity: .8 }
+  92% { opacity: .3 }
+  96% { opacity: .4 }
+}
+
+@keyframes pl-fade {
+  0%, 100% { opacity: .55 }
+  50% { opacity: 1 }
+}
+
+@keyframes pl-ghost {
+  0%, 100% { transform: translate(0, 0); opacity: .2 }
+  50% { transform: translate(-9px, 3px); opacity: .75 }
+}
+
+@keyframes pl-ghost2 {
+  0%, 100% { transform: translate(0, 0); opacity: .15 }
+  50% { transform: translate(9px, -3px); opacity: .6 }
+}
+
+@keyframes pl-glitchA {
+  0%, 84%, 100% { transform: translate(0); clip-path: inset(0 0 55% 0) }
+  86% { transform: translate(-7px, 1px); clip-path: inset(10% 0 66% 0) }
+  88% { transform: translate(6px, -1px); clip-path: inset(34% 0 38% 0) }
+  90% { transform: translate(-3px, 0); clip-path: inset(2% 0 78% 0) }
+}
+
+@keyframes pl-glitchB {
+  0%, 74%, 100% { transform: translate(0); clip-path: inset(58% 0 0 0) }
+  76% { transform: translate(8px, -2px); clip-path: inset(68% 0 6% 0) }
+  78% { transform: translate(-6px, 1px); clip-path: inset(50% 0 28% 0) }
+  80% { transform: translate(3px, 0); clip-path: inset(80% 0 2% 0) }
+}
+
+@keyframes pl-scan {
+  0% { transform: translateX(0) }
+  100% { transform: translateX(420%) }
+}
+
+@keyframes pl-dots {
+  0% { content: "" }
+  25% { content: "." }
+  50% { content: ".." }
+  75%, 100% { content: "..." }
+}
+
+@keyframes pl-ring {
+  0% { transform: scale(0); opacity: .9 }
+  100% { transform: scale(1); opacity: 0 }
+}
+
+@keyframes pl-flash {
+  0% { opacity: 0 }
+  12% { opacity: .4 }
+  100% { opacity: 0 }
+}
+
+@keyframes pl-burst {
+  0%, 100% { transform: scale(1) }
+  15% { transform: scale(1.07) }
+}
+
+@keyframes pl-countpop {
+  0%, 100% { transform: scale(1) }
+  20% { transform: scale(1.35) }
+}
+
+@keyframes pl-barflash {
+  0% { opacity: 1 }
+  50% { opacity: .15 }
+}

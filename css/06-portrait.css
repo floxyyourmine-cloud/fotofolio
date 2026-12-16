@@ -1,0 +1,57 @@
+/* Portrait card & cursor peek lens */
+.portrait-card {
+  margin: 0; padding: 12px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(32px) saturate(190%) brightness(1.06);
+  -webkit-backdrop-filter: blur(32px) saturate(190%) brightness(1.06);
+  border: 1px solid var(--glass-border); border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+}
+.portrait-card figcaption {
+  margin-top: 12px; font-size: .82rem; color: var(--muted);
+  text-align: center; font-weight: 500;
+}
+
+.portrait {
+  display: block; width: 100%; aspect-ratio: 900/1340;
+  object-fit: cover; object-position: 50% 18%; border-radius: 16px;
+  filter: contrast(1.04) brightness(.96); background: transparent;
+  font-size: 0; color: transparent;
+}
+.portrait.is-fallback { object-position: 50% 50%; filter: none }
+
+@property --pr { syntax: '<length>'; inherits: true; initial-value: 0px }
+
+.portrait-wrap {
+  position: relative; overflow: hidden; border-radius: 16px;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .16) 0%, rgba(16, 16, 24, .92) 75%);
+  --pr: 0px; --mx: 50%; --my: 50%;
+  transition: --pr .35s cubic-bezier(.22, 1, .36, 1);
+}
+.portrait-wrap.peek { --pr: 74px }
+
+.portrait-alt {
+  position: absolute; inset: 0; height: 100%; filter: none; pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), #000 calc(var(--pr) * .25), rgba(0, 0, 0, .65) calc(var(--pr) * .6), transparent var(--pr));
+  mask-image: radial-gradient(circle at var(--mx) var(--my), #000 calc(var(--pr) * .25), rgba(0, 0, 0, .65) calc(var(--pr) * .6), transparent var(--pr));
+}
+
+.portrait-lens {
+  position: absolute; left: var(--mx); top: var(--my);
+  width: calc(var(--pr) * 2.1); height: calc(var(--pr) * 2.1);
+  border: 0; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .04) 48%, transparent 74%);
+  filter: blur(6px); transform: translate(-50%, -50%);
+  pointer-events: none; opacity: 0; transition: opacity .25s ease;
+}
+.portrait-wrap.peek .portrait-lens { opacity: 1 }
+
+@media (max-width: 860px) {
+  .portrait-card {
+    max-width: 210px; margin-inline: auto; order: -1;
+    padding: 8px; border-radius: 20px;
+  }
+  .portrait { aspect-ratio: 1/1; border-radius: 14px }
+  .portrait-card figcaption { margin-top: 8px; font-size: .76rem }
+  .portrait-wrap { border-radius: 14px }
+}
