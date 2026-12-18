@@ -11,6 +11,7 @@
   var ctx = canvas.getContext('2d');
 
   var stars = [];
+  var ripples = [];
   var lastById = {};
   var rafId = 0;
   var w = 0, h = 0;
@@ -92,7 +93,20 @@
       }
     }
 
-    if (stars.length > 0) {
+    for (var j = ripples.length - 1; j >= 0; j--) {
+      var rp = ripples[j];
+      var p = (now - rp.t) / 550;
+      if (p >= 1) { ripples.splice(j, 1); continue; }
+      var eOut = 1 - Math.pow(1 - p, 3);
+      var ra = Math.min(1, p * 6) * Math.pow(1 - p, 1.5) * 0.34;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, 6 + eOut * 26, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(' + rgb + ',' + ra.toFixed(3) + ')';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    if (stars.length > 0 || ripples.length > 0) {
       rafId = requestAnimationFrame(render);
     } else {
       rafId = 0;
@@ -104,11 +118,15 @@
   window.addEventListener('resize', resize, { passive: true });
 
   window.addEventListener('touchstart', function (e) {
+    var now = performance.now();
     var list = e.changedTouches;
     for (var i = 0; i < list.length; i++) {
       var t = list[i];
       lastById[t.identifier] = { x: t.clientX, y: t.clientY };
+      if (ripples.length >= 6) ripples.shift();
+      ripples.push({ x: t.clientX, y: t.clientY, t: now });
     }
+    kick();
   }, { passive: true });
 
   window.addEventListener('touchmove', function (e) {
