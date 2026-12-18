@@ -15,7 +15,7 @@
   var rafId = 0;
   var w = 0, h = 0;
   var LIFE_MS = 850;
-  var MAX_STARS = 72;
+  var MAX_STARS = 96;
 
   function resize() {
     w = window.innerWidth;
@@ -104,12 +104,10 @@
   window.addEventListener('resize', resize, { passive: true });
 
   window.addEventListener('touchstart', function (e) {
-    var now = performance.now();
     var list = e.changedTouches;
     for (var i = 0; i < list.length; i++) {
       var t = list[i];
       lastById[t.identifier] = { x: t.clientX, y: t.clientY };
-      spawnStars(t.clientX, t.clientY, 0, 0, 4, now);
     }
   }, { passive: true });
 
@@ -123,7 +121,7 @@
       var dy = prev ? t.clientY - prev.y : 0;
       if (prev && dx * dx + dy * dy < 16) continue;
       lastById[t.identifier] = { x: t.clientX, y: t.clientY };
-      spawnStars(t.clientX, t.clientY, dx, dy, 2, now);
+      spawnStars(t.clientX, t.clientY, dx, dy, 3, now);
     }
   }, { passive: true });
 
