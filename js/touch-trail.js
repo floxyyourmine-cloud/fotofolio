@@ -15,8 +15,8 @@
   var ripples = [];
   var rafId = 0;
   var w = 0, h = 0;
-  var FADE_IN_MS = 140;
-  var HOLD_FADE_MS = 950;
+  var FADE_IN_MS = 60;
+  var HOLD_FADE_MS = 850;
 
   function resize() {
     w = window.innerWidth;
@@ -43,12 +43,9 @@
     var st = activeById[id];
     if (!st) { startStroke(id, x, y); return; }
     var now = performance.now();
-    var last = st.pts[st.pts.length - 1];
-    // Smoothing halus agar tidak patah-patah
-    var sx = last.x + (x - last.x) * 0.55;
-    var sy = last.y + (y - last.y) * 0.55;
-    st.pts.push({ x: sx, y: sy });
-    if (st.pts.length > 42) st.pts.shift();
+    // Gunakan koordinat jari langsung agar 100% sinkron tanpa delay
+    st.pts.push({ x: x, y: y });
+    if (st.pts.length > 36) st.pts.shift();
     st.lastMove = now;
     kick();
   }
@@ -84,31 +81,38 @@
         strokes.splice(s, 1);
         continue;
       }
-      if (st.pts.length < 2) continue;
 
       var fadeIn = Math.min(1, (now - st.born) / FADE_IN_MS);
-      var fadeOut = Math.pow(1 - idleAge, 1.6);
+      var fadeOut = Math.pow(1 - idleAge, 1.5);
       var alpha = fadeIn * fadeOut;
+
+      if (st.pts.length === 1) {
+        var pt = st.pts[0];
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4 * fadeOut, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (alpha * 0.5).toFixed(3) + ')';
+        ctx.fill();
+        continue;
+      }
 
       traceSmooth(st.pts);
       ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.14).toFixed(3) + ')';
-      ctx.lineWidth = 18 * (0.4 + 0.6 * fadeOut);
+      ctx.lineWidth = 16 * (0.4 + 0.6 * fadeOut);
       ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.52).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.55).toFixed(3) + ')';
       ctx.lineWidth = Math.max(1.2, 5.5 * (0.35 + 0.65 * fadeOut));
       ctx.stroke();
     }
 
     for (var j = ripples.length - 1; j >= 0; j--) {
       var rp = ripples[j];
-      var p = (now - rp.t) / 650;
+      var p = (now - rp.t) / 600;
       if (p >= 1) { ripples.splice(j, 1); continue; }
       var eOut = 1 - Math.pow(1 - p, 3);
-      var rFadeIn = Math.min(1, p * 5);
-      var a = rFadeIn * Math.pow(1 - p, 1.5) * 0.34;
+      var a = Math.min(1, p * 6) * Math.pow(1 - p, 1.5) * 0.34;
       ctx.beginPath();
-      ctx.arc(rp.x, rp.y, 6 + eOut * 28, 0, Math.PI * 2);
+      ctx.arc(rp.x, rp.y, 6 + eOut * 26, 0, Math.PI * 2);
       ctx.strokeStyle = 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
       ctx.lineWidth = 1.5;
       ctx.stroke();
