@@ -53,6 +53,28 @@ html.lite {
   transform: scaleY(1);
 }
 
-.lite .portrait-card, .lite .hero-text { will-change: auto }
+.lite .portrait-card, .lite .hero-text, .lite .shot img { will-change: auto }
 .lite .work-feature .details { box-shadow: none !important }
 .lite .highlight-glow, .lite .rn-target[data-rn="highlight"] { text-shadow: none }
+
+/* Optimasi khusus mobile: hentikan SVG filter, blur animasi, & offscreen paint */
+.lite .symbiote-defs,
+.lite .portrait-alt { display: none !important }
+.lite .section,
+.lite .quote {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+.lite .cert-drawer:not([hidden]),
+.lite .cert-drawer:not([hidden]) .cert-item {
+  animation-duration: .28s;
+  filter: none !important;
+}
+html.light.lite #vanta-bg {
+  filter: none !important;
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 15%, rgba(210, 212, 224, .55), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 60%, rgba(220, 222, 232, .45), transparent 70%),
+    #f5f5f7;
+}

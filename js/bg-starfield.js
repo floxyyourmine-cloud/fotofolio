@@ -23,11 +23,11 @@
     var starCanvas = document.getElementById('starfield');
     if (!starCanvas || !starCanvas.getContext) return;
     var sctx = starCanvas.getContext('2d');
-    var stars = [], starCount = F.lite ? 45 : (window.innerWidth < 640 ? 90 : 150);
+    var stars = [], starCount = F.lite ? 28 : (window.innerWidth < 640 ? 90 : 150);
     var lastFrame = 0, lastW = 0, rafId = 0;
 
     function resizeStars() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var dpr = F.lite ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       starCanvas.width = window.innerWidth * dpr;
       starCanvas.height = window.innerHeight * dpr;
       sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -46,7 +46,7 @@
 
     function drawStars(t) {
       if (document.hidden) { rafId = 0; return; }
-      if (F.lite && t - lastFrame < 33) { rafId = requestAnimationFrame(drawStars); return; }
+      if (F.lite && t - lastFrame < 48) { rafId = requestAnimationFrame(drawStars); return; }
       lastFrame = t;
       sctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       var isLight = document.documentElement.classList.contains('light');
