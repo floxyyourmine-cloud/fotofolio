@@ -131,33 +131,33 @@
       if (st.pts.length === 1) {
         var pt = st.pts[0];
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 5 * fadeOut, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(' + rgb + ',' + (alpha * 0.72).toFixed(3) + ')';
+        ctx.arc(pt.x, pt.y, 4 * fadeOut, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (alpha * 0.24).toFixed(3) + ')';
         ctx.fill();
         continue;
       }
 
-      // Aura symbiote lembut
+      // Aura symbiote tipis & lembut
       traceOffsetCurve(st.pts, 0, 0, 0);
-      ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.16).toFixed(3) + ')';
-      ctx.lineWidth = 17 * (0.35 + 0.65 * fadeOut);
+      ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.06).toFixed(3) + ')';
+      ctx.lineWidth = 12 * (0.35 + 0.65 * fadeOut);
       ctx.stroke();
 
-      // Tentakel kiri & kanan yang melilit garis utama
-      traceOffsetCurve(st.pts, 9 * fadeOut, 0.75, wave);
-      ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.52).toFixed(3) + ')';
-      ctx.lineWidth = Math.max(1, 2.2 * fadeOut);
+      // Tentakel kiri & kanan halus
+      traceOffsetCurve(st.pts, 8 * fadeOut, 0.75, wave);
+      ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.18).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(0.8, 1.4 * fadeOut);
       ctx.stroke();
 
-      traceOffsetCurve(st.pts, 8 * fadeOut, 0.9, wave + 2.4);
-      ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.44).toFixed(3) + ')';
-      ctx.lineWidth = Math.max(0.9, 1.8 * fadeOut);
+      traceOffsetCurve(st.pts, 7 * fadeOut, 0.9, wave + 2.4);
+      ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.14).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(0.7, 1.1 * fadeOut);
       ctx.stroke();
 
-      // Inti symbiote utama (100% sinkron dengan jari)
-      traceOffsetCurve(st.pts, 2.2 * fadeOut, 0.55, wave * 0.7);
-      ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.85).toFixed(3) + ')';
-      ctx.lineWidth = Math.max(1.4, 5.5 * (0.3 + 0.7 * fadeOut));
+      // Inti symbiote utama (halus agar tidak mengganggu teks)
+      traceOffsetCurve(st.pts, 2 * fadeOut, 0.55, wave * 0.7);
+      ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.28).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(1, 3.2 * (0.35 + 0.65 * fadeOut));
       ctx.stroke();
     }
 
@@ -170,7 +170,7 @@
       d.y += d.vy;
       d.vx *= 0.95;
       d.vy *= 0.95;
-      var a = (1 - p) * (1 - p) * 0.75;
+      var a = (1 - p) * (1 - p) * 0.24;
       ctx.beginPath();
       ctx.arc(d.x, d.y, Math.max(0.6, d.r * (1 - p * 0.7)), 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
