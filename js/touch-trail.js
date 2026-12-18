@@ -16,7 +16,7 @@
   var rafId = 0;
   var w = 0, h = 0;
   var LIFE_MS = 850;
-  var MAX_STARS = 56;
+  var MAX_STARS = 72;
 
   function resize() {
     w = window.innerWidth;
@@ -137,9 +137,9 @@
       var prev = lastById[t.identifier];
       var dx = prev ? t.clientX - prev.x : 0;
       var dy = prev ? t.clientY - prev.y : 0;
-      if (prev && dx * dx + dy * dy < 25) continue;
+      if (prev && dx * dx + dy * dy < 20) continue;
       lastById[t.identifier] = { x: t.clientX, y: t.clientY };
-      spawnStars(t.clientX, t.clientY, dx, dy, 2, now);
+      spawnStars(t.clientX, t.clientY, dx, dy, 3, now);
     }
   }, { passive: true });
 

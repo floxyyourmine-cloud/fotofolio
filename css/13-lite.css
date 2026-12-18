@@ -57,19 +57,13 @@ html.lite {
 .lite .work-feature .details { box-shadow: none !important }
 .lite .highlight-glow, .lite .rn-target[data-rn="highlight"] { text-shadow: none }
 
-/* Optimasi khusus mobile: hentikan SVG filter, blur animasi, & offscreen paint */
-.lite .symbiote-defs,
-.lite .portrait-alt { display: none !important }
+/* Optimasi khusus mobile tanpa menghapus efek */
 .lite .section,
 .lite .quote {
   content-visibility: auto;
   contain-intrinsic-size: auto 520px;
 }
-.lite .cert-drawer:not([hidden]),
-.lite .cert-drawer:not([hidden]) .cert-item {
-  animation-duration: .28s;
-  filter: none !important;
-}
+.lite .work { contain: layout style }
 html.light.lite #vanta-bg {
   filter: none !important;
   opacity: 1;
