@@ -9,7 +9,11 @@
 .details dt { color: var(--muted) }
 .details dd { margin: 0; color: var(--ink) }
 .details dd a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; word-break: break-all }
-@media (max-width: 480px) { .details dl { grid-template-columns: 1fr } }
+@media (max-width: 480px) {
+  .details dl { grid-template-columns: 1fr; gap: 4px 12px; margin-top: 14px }
+  .details dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em }
+  .details-pad { padding: 18px 16px }
+}
 
 .work-feature .details {
   --mk: 200, 212, 255; position: relative; display: grid; grid-template-rows: 0fr;
@@ -27,7 +31,7 @@
 .details-pad p { margin: 0; max-width: 44em }
 
 .details .bw, .details dl>* {
-  opacity: 0; filter: blur(12px); transform: translateY(10px);
+  opacity: 0; filter: blur(4px); transform: translateY(10px);
   transition: opacity .3s ease, filter .3s ease, transform .3s ease;
 }
 .details .bw { display: inline-block }

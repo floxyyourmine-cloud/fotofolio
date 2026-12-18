@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Finza — Web Designer &amp; Developer</title>
   <meta name="description"
-    content="Portfolio Finza (Fin), lulusan SMK dengan 1 tahun pengalaman kerja yang suka desain web dan pemrograman. Kumpulan karya, kreasi, dan prestasi: web, game, desain, dan lainnya.">
+    content="Portofolio Finza (Fin), Web Designer &amp; Developer lulusan SMK dengan 1 tahun pengalaman kerja. Menampilkan karya web, pengembangan game, desain antarmuka, dan pencapaian profesional.">
   <meta name="theme-color" content="#050507">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="css/11-details.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/12-liquid.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/13-lite.css">
+  <link rel="stylesheet" href="css/14-light-theme.css">
   <noscript>
     <link rel="stylesheet" href="css/08-showcase.css">
     <link rel="stylesheet" href="css/09-journey-contact.css">
@@ -43,6 +44,13 @@
       var weak = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || innerWidth <= 860 ||
         (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4);
       if ((weak && q.indexOf('full') < 0) || q.indexOf('lite') >= 0) d.classList.add('lite');
+      try {
+        if (localStorage.getItem('finza-theme') === 'light') {
+          d.classList.add('light');
+          var tm = document.querySelector('meta[name="theme-color"]');
+          if (tm) tm.setAttribute('content', '#f5f5f7');
+        }
+      } catch (e) { }
     })();
   </script>
 </head>
@@ -80,6 +88,16 @@
         <a href="#projects">Karya</a>
         <a href="#journey">Journey</a>
         <a href="#contact">Contact</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Ganti ke mode putih">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Mode Putih</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -90,13 +108,13 @@
           style="--x:3;--y:4"></i></div>
       <div class="wrap hero-in">
         <div class="hero-text">
-          <div class="status-pill"><span class="status-dot" aria-hidden="true"></span>Terbuka untuk Kerja &amp;
+          <div class="status-pill"><span class="status-dot" aria-hidden="true"></span>Terbuka untuk Peluang Kerja &amp;
             Kolaborasi</div>
           <h1>Hey, I'm Fin.</h1>
-          <p class="lead">Lulusan SMK yang suka <span class="rn-target" data-rn="highlight"
+          <p class="lead">Lulusan SMK yang berfokus pada <span class="rn-target" data-rn="highlight"
               data-color="rgba(255, 255, 255, 0.22)">desain web dan pemrograman</span>.</p>
-          <p class="sub">Gw punya 1 tahun pengalaman kerja, hobi ngulik, dan rasa penasaran yang tinggi buat nyoba
-            hal-hal baru.</p>
+          <p class="sub">Memiliki 1 tahun pengalaman kerja profesional, terbiasa mengeksplorasi teknologi baru, dan
+            berkomitmen menghasilkan karya digital yang rapi serta fungsional.</p>
           <div class="btns">
             <a class="btn" href="#projects">Explore My Work</a>
             <a class="link" href="#about">About Me</a>
@@ -118,11 +136,32 @@
         </div>
         <figure class="portrait-card">
           <div class="portrait-wrap" id="portrait-wrap">
+            <svg class="symbiote-defs" width="0" height="0" aria-hidden="true">
+              <defs>
+                <filter id="symbiote-edge" x="-50%" y="-50%" width="200%" height="200%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="3" seed="9" result="noise">
+                    <animate attributeName="baseFrequency" values="0.032;0.046;0.032" dur="4.2s" repeatCount="indefinite" />
+                  </feTurbulence>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="44" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+                <mask id="symbiote-mask" maskContentUnits="userSpaceOnUse">
+                  <rect x="0" y="0" width="100%" height="100%" fill="black" />
+                  <g filter="url(#symbiote-edge)">
+                    <circle id="symbiote-blob" cx="150" cy="150" r="0" fill="white" />
+                    <circle id="symbiote-t1" cx="150" cy="150" r="0" fill="white" />
+                    <circle id="symbiote-t2" cx="150" cy="150" r="0" fill="white" />
+                    <circle id="symbiote-t3" cx="150" cy="150" r="0" fill="white" />
+                  </g>
+                </mask>
+              </defs>
+            </svg>
             <img class="portrait" src="assets/fin.png"
               alt="Foto Fin memakai kacamata hitam dan jaket hitam, menoleh ke samping" width="616" height="1024"
               decoding="async" fetchpriority="high">
-            <img class="portrait portrait-alt" src="assets/fin-alt.png" alt="" aria-hidden="true" width="616"
-              height="1024" loading="lazy" decoding="async" onerror="this.remove()">
+            <img class="portrait portrait-alt portrait-alt-dark" src="assets/fin-alt-dark.jpg" alt="" aria-hidden="true"
+              width="616" height="1024" loading="lazy" decoding="async" onerror="this.remove()">
+            <img class="portrait portrait-alt portrait-alt-light" src="assets/fin-alt-light.jpg" alt="" aria-hidden="true"
+              width="616" height="1024" loading="lazy" decoding="async" onerror="this.remove()">
             <span class="portrait-lens" aria-hidden="true"></span>
           </div>
           <figcaption>Finza (Fin) · Web Designer &amp; Developer</figcaption>
@@ -134,26 +173,26 @@
       <div class="section-aside">
         <span class="section-num">01 / PROFILE</span>
         <h2>About Me</h2>
-        <p class="section-sub">Latar belakang, pengalaman, dan hal-hal yang bikin gw semangat belajar.</p>
+        <p class="section-sub">Latar belakang, pengalaman profesional, dan nilai yang mendorong saya untuk terus berkembang.</p>
       </div>
       <div class="prose">
-        <p>Halo, gw Finza, biasa dipanggil Fin.</p>
-        <p>Gw lulusan SMK dengan 1 tahun pengalaman kerja. Dari situ gw belajar gimana rasanya ngerjain tugas nyata,
-          kerja dengan tim, dan beradaptasi di lingkungan baru.</p>
-        <p>Gw paling suka ngulik. Rasa penasaran gw tinggi, jadi tiap nemu hal baru, gw pengen <span class="rn-target"
-            data-rn="underline" data-color="#ffffff">tau cara kerjanya dan nyoba bikin sendiri</span>.</p>
-        <p>Gw suka desain web dan pemrograman, mulai dari nyusun tampilan yang rapi sampai bikin interaksinya terasa
-          hidup. Di luar itu, gw juga bikin game, desain, dan kreasi lain. Semuanya bisa dilihat di bagian Karya &amp;
-          Prestasi.</p>
+        <p>Halo, saya Finza, biasa dipanggil Fin.</p>
+        <p>Saya adalah lulusan SMK dengan 1 tahun pengalaman kerja. Melalui pengalaman tersebut, saya terbiasa menangani
+          kebutuhan proyek nyata, berkolaborasi dalam tim, serta beradaptasi dengan cepat di lingkungan kerja profesional.</p>
+        <p>Saya memiliki ketertarikan mendalam pada eksplorasi teknologi. Setiap menemukan hal baru, saya selalu berusaha
+          <span class="rn-target" data-rn="underline" data-color="#ffffff">memahami cara kerjanya dan mengembangkannya secara mandiri</span>.</p>
+        <p>Fokus utama saya berada di bidang desain web dan pemrograman front-end—mulai dari merancang tata letak yang
+          terstruktur hingga menghadirkan interaksi yang responsif. Selain itu, saya juga mengembangkan game, desain visual,
+          dan berbagai proyek kreatif lainnya yang dapat dilihat pada bagian Karya &amp; Prestasi.</p>
         <div class="skills-grid" aria-label="Fokus keahlian">
-          <div class="skill-card"><strong>Web Design</strong><span>Merancang tata letak, warna, dan tipografi yang rapi
-              dan enak dilihat.</span></div>
-          <div class="skill-card"><strong>UI/UX Thinking</strong><span>Memikirkan alur dan kenyamanan pengguna sebelum
-              mulai nulis kode.</span></div>
-          <div class="skill-card"><strong>Front-end Coding</strong><span>HTML, CSS, dan JavaScript untuk halaman yang
-              responsif dan interaktif.</span></div>
-          <div class="skill-card"><strong>Curiosity &amp; Adaptasi</strong><span>Cepat belajar tools dan teknologi baru,
-              lalu langsung dipraktikkan.</span></div>
+          <div class="skill-card"><strong>Web Design</strong><span>Merancang tata letak, hierarki visual, warna, dan tipografi
+              yang terstruktur serta nyaman dipandang.</span></div>
+          <div class="skill-card"><strong>UI/UX Thinking</strong><span>Merencanakan alur pengguna dan pengalaman interaksi yang
+              intuitif sebelum tahap implementasi kode.</span></div>
+          <div class="skill-card"><strong>Front-end Coding</strong><span>Mengimplementasikan HTML, CSS, dan JavaScript untuk
+              antarmuka yang responsif, cepat, dan interaktif.</span></div>
+          <div class="skill-card"><strong>Curiosity &amp; Adaptasi</strong><span>Cepat mempelajari perangkat dan teknologi baru,
+              lalu menerapkannya langsung ke dalam proyek nyata.</span></div>
         </div>
         <div class="skill-bars" aria-label="Level keahlian">
           <div class="bar" style="--v:85%">
@@ -189,7 +228,7 @@
       <div class="wide-head">
         <span class="section-num">02 / SHOWCASE</span>
         <h2>Karya &amp; Prestasi</h2>
-        <p class="section-sub">Tempat gw naruh semua hasil ngulik: proyek web, game, kreasi desain, sampai pencapaian.
+        <p class="section-sub">Kumpulan hasil eksplorasi dan karya pilihan: pengembangan web, game, desain visual, hingga pencapaian profesional.
         </p>
       </div>
 
@@ -206,8 +245,8 @@
              (web / game / kreasi / prestasi), judul, deskripsi, dan tag. ===== -->
 
         <article class="work work-feature" data-cat="game">
-          <div class="shot"><img src="assets/project-placeholder.svg" data-fallback="assets/project-placeholder.svg"
-              alt="Placeholder screenshot Echoes of the Abyss, belum ada screenshot asli" width="1600" height="900"
+          <div class="shot"><img src="assets/echoes-of-the-abyss.jpg" data-fallback="assets/project-placeholder.svg"
+              alt="Screenshot gameplay Echoes of the Abyss di area Sanctum Hall" width="1024" height="479"
               loading="lazy" decoding="async"></div>
           <div class="work-body">
             <div class="work-top"><span class="work-type">Game</span><span class="work-state">In development</span>
@@ -216,8 +255,8 @@
               <div id="lottie-feature" class="lottie-feature" aria-hidden="true"></div>
               <h3>Echoes of the Abyss</h3>
             </div>
-            <p>Game RPG yang gw kembangkan sendiri. Jadi tempat belajar mekanik, cerita, dan antarmuka dari ide
-              orisinal.</p>
+            <p>Proyek game RPG yang saya kembangkan secara mandiri sebagai sarana mendalami mekanik permainan, penulisan
+              cerita, dan perancangan antarmuka dari konsep orisinal.</p>
             <ul class="tags" aria-label="Tag proyek">
               <li>RPG</li>
               <li>Solo Dev</li>
@@ -260,7 +299,7 @@
         <article class="work" data-cat="web">
           <div class="work-top"><span class="work-type">Web</span><span class="work-state">2026</span></div>
           <h3>Portfolio Finza</h3>
-          <p>Website yang lagi kamu buka. Dirancang dengan gaya liquid glass, animasi scroll, dan layout responsif.</p>
+          <p>Situs web yang sedang Anda kunjungi. Dirancang dengan gaya Liquid Glass, animasi scroll yang halus, serta tata letak responsif.</p>
           <ul class="tags">
             <li>HTML</li>
             <li>CSS</li>
@@ -270,34 +309,157 @@
         </article>
 
         <article class="work is-slot" data-cat="web">
-          <div class="work-top"><span class="work-type">Web</span><span class="work-state">Slot kosong</span></div>
-          <h3>Proyek web berikutnya</h3>
-          <p>Isi dengan website, landing page, atau aplikasi web yang pernah kamu bikin, lengkap dengan link demonya.
+          <div class="work-top"><span class="work-type">Web</span><span class="work-state">Segera hadir</span></div>
+          <h3>Proyek Web Berikutnya</h3>
+          <p>Ruang untuk proyek situs web, landing page, atau aplikasi web berikutnya beserta tautan demonya.
           </p>
         </article>
 
-        <article class="work is-slot" data-cat="kreasi">
-          <div class="work-top"><span class="work-type">Kreasi</span><span class="work-state">Slot kosong</span></div>
-          <h3>Desain &amp; kreasi lain</h3>
-          <p>Cocok buat UI design, ilustrasi, pixel art, aset game, video, atau eksperimen visual apa pun.</p>
+        <article class="work work-certs" data-cat="kreasi">
+          <div class="work-top"><span class="work-type">Kreasi</span><span class="work-state">5 Karya</span></div>
+          <h3>Desain &amp; Kreasi Lainnya</h3>
+          <p>Kumpulan karya pixel art, sprite karakter, dan aset musuh untuk proyek game Echoes of the Abyss.</p>
+          <ul class="tags">
+            <li>Pixel Art</li>
+            <li>Character Sprite</li>
+            <li>Game Asset</li>
+          </ul>
+          <button type="button" class="folder-peek" data-folder-for="kreasi-drawer" aria-label="Buka folder Desain & Kreasi Lainnya (5 foto)">
+            <span class="folder-tab" aria-hidden="true"></span>
+            <span class="folder-back" aria-hidden="true"></span>
+            <span class="folder-sheets" aria-hidden="true">
+              <img src="assets/kreasi-armored-half-skeleton.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/kreasi-knight-male.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/kreasi-knight-female.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="folder-front">
+              <span class="folder-label">Galeri Kreasi</span>
+              <span class="folder-count">5 foto</span>
+            </span>
+          </button>
+          <div class="work-actions">
+            <button type="button" class="btn" aria-expanded="false" aria-controls="kreasi-drawer"
+              data-cert-toggle="kreasi-drawer" data-open-label="Tutup Galeri">Lihat Kreasi (5)</button>
+          </div>
+          <div id="kreasi-drawer" class="cert-drawer" hidden>
+            <div class="cert-grid">
+              <a class="cert-item" href="assets/kreasi-armored-half-skeleton.jpg" target="_blank" rel="noopener noreferrer">
+                <div class="cert-shot"><img src="assets/kreasi-armored-half-skeleton.jpg"
+                    alt="Pixel art dungeon enemy Armored Half-Skeleton (animasi idle) untuk Echoes of the Abyss"
+                    width="629" height="468" loading="lazy" decoding="async"></div>
+                <strong>Armored Half-Skeleton</strong>
+                <span>Dungeon Enemy · Echoes of the Abyss</span>
+              </a>
+              <a class="cert-item" href="assets/kreasi-dark-wizard.jpg" target="_blank" rel="noopener noreferrer">
+                <div class="cert-shot"><img src="assets/kreasi-dark-wizard.jpg"
+                    alt="Pixel art dungeon enemy Dark Wizard (animasi idle) untuk Echoes of the Abyss"
+                    width="620" height="469" loading="lazy" decoding="async"></div>
+                <strong>Dark Wizard</strong>
+                <span>Dungeon Enemy · Echoes of the Abyss</span>
+              </a>
+              <a class="cert-item" href="assets/kreasi-skeleton-archer.jpg" target="_blank" rel="noopener noreferrer">
+                <div class="cert-shot"><img src="assets/kreasi-skeleton-archer.jpg"
+                    alt="Pixel art dungeon enemy Skeleton Archer (animasi idle) untuk Echoes of the Abyss"
+                    width="635" height="467" loading="lazy" decoding="async"></div>
+                <strong>Skeleton Archer</strong>
+                <span>Dungeon Enemy · Echoes of the Abyss</span>
+              </a>
+              <a class="cert-item" href="assets/kreasi-knight-male.jpg" target="_blank" rel="noopener noreferrer">
+                <div class="cert-shot"><img src="assets/kreasi-knight-male.jpg"
+                    alt="Desain sprite karakter pixel art ksatria pria berzirah dengan syal merah"
+                    width="1024" height="1024" loading="lazy" decoding="async"></div>
+                <strong>Knight Character (Male)</strong>
+                <span>Pixel Art · Character Sprite</span>
+              </a>
+              <a class="cert-item" href="assets/kreasi-knight-female.jpg" target="_blank" rel="noopener noreferrer">
+                <div class="cert-shot"><img src="assets/kreasi-knight-female.jpg"
+                    alt="Desain sprite karakter pixel art ksatria wanita berzirah dengan pita merah"
+                    width="1024" height="1024" loading="lazy" decoding="async"></div>
+                <strong>Knight Character (Female)</strong>
+                <span>Pixel Art · Character Sprite</span>
+              </a>
+            </div>
+          </div>
         </article>
 
         <article class="work" data-cat="prestasi">
           <div class="work-top"><span class="work-type">Prestasi</span><span class="work-state">Pengalaman</span></div>
           <h3>1 Tahun Pengalaman Kerja</h3>
-          <p>Terjun langsung ke tugas nyata, kerja bareng tim, dan beradaptasi di lingkungan baru.</p>
+          <p>Terlibat langsung dalam penyelesaian tugas nyata, bekerja secara kolaboratif dalam tim, dan beradaptasi dengan cepat di lingkungan profesional.</p>
         </article>
 
         <article class="work" data-cat="prestasi">
           <div class="work-top"><span class="work-type">Prestasi</span><span class="work-state">Pendidikan</span></div>
           <h3>Lulusan SMK</h3>
-          <p>Fondasi awal di dunia web design dan pemrograman sebelum lanjut ngulik secara mandiri.</p>
+          <p>Memperoleh fondasi teknis dalam desain web dan pemrograman sebelum melanjutkan eksplorasi secara mandiri.</p>
         </article>
 
-        <article class="work is-slot" data-cat="prestasi">
-          <div class="work-top"><span class="work-type">Prestasi</span><span class="work-state">Slot kosong</span></div>
-          <h3>Sertifikat, lomba, penghargaan</h3>
-          <p>Tambahkan juara lomba, sertifikat kursus, atau pencapaian lain beserta tahunnya.</p>
+        <article class="work work-certs" data-cat="prestasi">
+          <div class="work-top"><span class="work-type">Prestasi</span><span class="work-state">5 Sertifikat</span></div>
+          <h3>Sertifikat &amp; Penghargaan</h3>
+          <p>Kumpulan sertifikat kompetensi dan penghargaan lomba yang dapat dibuka untuk melihat detail serta dokumennya.</p>
+          <ul class="tags">
+            <li>Juara 3 Desain Web</li>
+            <li>Paham AI</li>
+            <li>Juara 1 Infografis</li>
+            <li>Juara 2 Desain Grafis</li>
+          </ul>
+          <button type="button" class="folder-peek" data-folder-for="cert-drawer" aria-label="Buka folder Sertifikat & Penghargaan (5 foto)">
+            <span class="folder-tab" aria-hidden="true"></span>
+            <span class="folder-back" aria-hidden="true"></span>
+            <span class="folder-sheets" aria-hidden="true">
+              <img src="assets/sertifikat-juara1-infografis-itenas.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/sertifikat-juara3-desain-web.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/sertifikat-paham-ai.jpg" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="folder-front">
+              <span class="folder-label">Arsip Sertifikat</span>
+              <span class="folder-count">5 foto</span>
+            </span>
+          </button>
+          <div class="work-actions">
+            <button type="button" class="btn" aria-expanded="false" aria-controls="cert-drawer"
+              data-cert-toggle="cert-drawer">Lihat Sertifikat (5)</button>
+          </div>
+          <div id="cert-drawer" class="cert-drawer" hidden>
+            <div class="cert-grid">
+              <a class="cert-item" href="assets/sertifikat-juara3-desain-web.jpg" target="_blank" rel="noopener noreferrer">
+                <div class="cert-shot"><img src="assets/sertifikat-juara3-desain-web.jpg"
+                    alt="Sertifikat Penghargaan Juara 3 Lomba Desain Website oleh Volunteernesia untuk Finza Naufal Arkana"
+                    width="735" height="1040" loading="lazy" decoding="async"></div>
+                <strong>Juara 3 Lomba Desain Website</strong>
+                <span>Volunteernesia · Oktober 2026</span>
+              </a>
+              <a class="cert-item" href="assets/sertifikat-paham-ai.jpg" target="_blank" rel="noopener noreferrer">
+                <div class="cert-shot"><img src="assets/sertifikat-paham-ai.jpg"
+                    alt="Sertifikat Kompetensi Program Paham AI Literasi Kecerdasan Artifisial oleh Senopati Academy, Polri, dan Kemendikdasmen"
+                    width="1024" height="724" loading="lazy" decoding="async"></div>
+                <strong>Sertifikat Kompetensi Paham AI</strong>
+                <span>Senopati Academy · Polri · Kemendikdasmen · Sep 2026 (Nilai 100)</span>
+              </a>
+              <a class="cert-item" href="assets/sertifikat-juara1-infografis-itenas.jpg" target="_blank" rel="noopener noreferrer">
+                <div class="cert-shot"><img src="assets/sertifikat-juara1-infografis-itenas.jpg"
+                    alt="Sertifikat Apresiasi Juara 1 Lomba Infografis di Institut Teknologi Nasional Bandung (ITENAS) untuk Finza Naufal Arkana"
+                    width="1024" height="576" loading="lazy" decoding="async"></div>
+                <strong>Juara 1 Lomba Infografis</strong>
+                <span>ITENAS Bandung · Agustus 2024</span>
+              </a>
+              <a class="cert-item" href="assets/sertifikat-juara2-desain-grafis-kamasra.jpg" target="_blank" rel="noopener noreferrer">
+                <div class="cert-shot"><img src="assets/sertifikat-juara2-desain-grafis-kamasra.jpg"
+                    alt="Sertifikat Penghargaan Juara 2 Lomba Desain Grafis tema Informatika Desain Grafis oleh Kamasra untuk Finza N. A"
+                    width="1024" height="576" loading="lazy" decoding="async"></div>
+                <strong>Juara 2 Lomba Desain Grafis</strong>
+                <span>Kamasra · Oktober 2023</span>
+              </a>
+              <a class="cert-item" href="assets/sertifikat-juara2-desain-grafis-sumedang.jpg" target="_blank" rel="noopener noreferrer">
+                <div class="cert-shot"><img src="assets/sertifikat-juara2-desain-grafis-sumedang.jpg"
+                    alt="Sertifikat Juara 2 Lomba Desain Grafis tingkat SMP Kabupaten Sumedang untuk Finza Naufal Arkana"
+                    width="1024" height="576" loading="lazy" decoding="async"></div>
+                <strong>Juara 2 Desain Grafis Kab. Sumedang</strong>
+                <span>SMP Kabupaten Sumedang · September 2023</span>
+              </a>
+            </div>
+          </div>
         </article>
       </div>
       <p class="showcase-empty" id="showcase-empty" hidden>Belum ada item di kategori ini.</p>
@@ -307,28 +469,28 @@
       <div class="section-aside">
         <span class="section-num">03 / JOURNEY</span>
         <h2>My Journey</h2>
-        <p class="section-sub">Langkah demi langkah dari belajar, kerja, sampai bikin karya sendiri.
+        <p class="section-sub">Perjalanan bertahap dari masa belajar, pengalaman kerja, hingga membangun karya mandiri.
         </p>
       </div>
       <div>
-        <p class="prose-p">Gw masih terus belajar dan ngembangin game sendiri. Setiap proyek selalu jadi kesempatan buat
-          nyoba hal baru dan memahami lebih banyak tentang game development.</p>
+        <p class="prose-p">Saya terus belajar dan mengembangkan proyek game secara mandiri. Setiap proyek menjadi
+          kesempatan untuk mengeksplorasi teknologi baru serta memperdalam pemahaman di bidang pengembangan game.</p>
         <!-- dev-log: tambahkan entri <li><time>tanggal</time> catatan</li> di dalam <ul class="log"> -->
         <ul class="log">
           <li>
             <div class="log-meta"><time>Tahap 01</time><span class="log-tag">Belajar</span></div>
             <strong>Fondasi di SMK</strong>
-            <p>Mengenal dasar web design dan pemrograman, lalu mulai terbiasa ngulik sendiri.</p>
+            <p>Mempelajari dasar-dasar desain web dan pemrograman, lalu membiasakan diri bereksplorasi secara mandiri.</p>
           </li>
           <li>
             <div class="log-meta"><time>Tahap 02</time><span class="log-tag">Kerja</span></div>
             <strong>1 Tahun Pengalaman Kerja</strong>
-            <p>Mengerjakan tugas nyata, bekerja dengan tim, dan beradaptasi di lingkungan baru.</p>
+            <p>Menangani pekerjaan nyata, berkolaborasi dalam tim, dan beradaptasi dengan standar lingkungan profesional.</p>
           </li>
           <li>
             <div class="log-meta"><time>Tahap 03</time><span class="log-tag">Berkarya</span></div>
             <strong>Web, Game, dan Kreasi Mandiri</strong>
-            <p>Membangun portfolio, mengembangkan game RPG, dan terus mencoba bentuk karya baru.</p>
+            <p>Membangun portofolio, mengembangkan game RPG, serta terus mengeksplorasi bentuk karya digital baru.</p>
           </li>
         </ul>
       </div>
@@ -338,10 +500,11 @@
       <div class="section-aside">
         <span class="section-num">04 / CONTACT</span>
         <h2>Let's Connect</h2>
-        <p class="section-sub">Terbuka untuk diskusi soal desain web, programming, peluang kerja, atau kolaborasi.</p>
+        <p class="section-sub">Terbuka untuk diskusi seputar desain web, pemrograman, peluang kerja, maupun kolaborasi proyek.</p>
       </div>
       <div>
-        <p class="prose-p">Punya pertanyaan, tawaran kerja, atau mau ngobrol soal web dan game? Feel free to reach out.
+        <p class="prose-p">Memiliki pertanyaan, penawaran kerja sama, atau ingin berdiskusi mengenai proyek web dan game?
+          Jangan ragu untuk menghubungi saya melalui tautan berikut.
         </p>
         <!-- Ganti <a href="..."> dengan tautan asli Anda -->
         <ul class="contacts">

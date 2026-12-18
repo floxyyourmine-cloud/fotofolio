@@ -78,6 +78,23 @@ h1 {
 .link:hover { color: #ffffff; text-decoration-color: #ffffff }
 
 @media (max-width: 860px) {
-  .hero-in { grid-template-columns: 1fr; gap: 18px; padding-block: 24px 36px }
-  .hero-stats { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; padding-top: 16px }
+  .hero-in { grid-template-columns: 1fr; gap: 16px; padding-block: 16px 32px }
+  .hero-text { text-align: center }
+  .status-pill { margin-bottom: 14px; font-size: .78rem; padding: 5px 12px }
+  h1 { font-size: clamp(2.4rem, 11vw, 3.6rem); margin-bottom: 14px }
+  .lead { font-size: 1.08rem; margin-inline: auto }
+  .sub { font-size: .92rem; margin: 0 auto 22px }
+  .btns { justify-content: center; gap: 10px }
+  .btn, .link { min-height: 42px; font-size: .88rem; padding: 0 20px; border-radius: 999px }
+  .link {
+    text-decoration: none; background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .22);
+  }
+  .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 20px; padding-top: 16px }
+  .stat-item {
+    background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 14px; padding: 10px 6px;
+  }
+  .stat-item dt { font-size: .64rem; letter-spacing: .06em }
+  .stat-item dd { font-size: .78rem; line-height: 1.3 }
 }

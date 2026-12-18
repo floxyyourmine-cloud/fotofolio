@@ -1,40 +1,39 @@
-/* Liquid fill: gelombang, kilau & gelembung */
-.liquid { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; z-index: 1 }
+/* Liquid fill: gelombang, kilau & gelembung (GPU-composited) */
+.liquid { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; z-index: 1; contain: layout paint }
 .liquid .l1, .liquid .l2, .liquid .l3 {
   position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
   transform: translateY(calc(100% + 44px)); transition: transform .8s cubic-bezier(.5, 0, .5, 1);
+  will-change: transform;
 }
 .liquid .l1 { background: linear-gradient(180deg, rgba(var(--mk), .2), rgba(var(--mk), .07)) }
 .liquid .l2 { background: linear-gradient(180deg, rgba(var(--mk), .27), rgba(120, 140, 255, .12)) }
 .liquid .l3 { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02)) }
 
 .liquid .l1::before, .liquid .l2::before, .liquid .l3::before {
-  content: ""; position: absolute; left: 0; right: 0; top: -39px; height: 40px;
+  content: ""; position: absolute; left: 0; width: calc(100% + 600px); top: -39px; height: 40px;
   background-repeat: repeat-x; background-size: 600px 100%; transform-origin: bottom;
   transform: scaleY(1.9); transition: transform 2s cubic-bezier(.3, .6, .2, 1) .4s;
+  will-change: translate, transform;
 }
 .liquid .l1::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C100 0 200 0 300 20 S500 40 600 20 S800 0 900 20 S1100 40 1200 20 V40 H0Z' fill='%23d6deff' fill-opacity='0.2'/%3E%3C/svg%3E");
-  animation: wave-a 5s linear infinite;
 }
 .liquid .l2::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C100 0 200 0 300 20 S500 40 600 20 S800 0 900 20 S1100 40 1200 20 V40 H0Z' fill='%23d6deff' fill-opacity='0.27'/%3E%3Cpath d='M0 20 C100 0 200 0 300 20 S500 40 600 20 S800 0 900 20 S1100 40 1200 20' fill='none' stroke='white' stroke-opacity='0.35' stroke-width='1.2'/%3E%3C/svg%3E");
-  animation: wave-b 3.6s linear infinite;
 }
 .liquid .l3::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C100 0 200 0 300 20 S500 40 600 20 S800 0 900 20 S1100 40 1200 20 V40 H0Z' fill='white' fill-opacity='0.12'/%3E%3Cpath d='M0 20 C100 0 200 0 300 20 S500 40 600 20 S800 0 900 20 S1100 40 1200 20' fill='none' stroke='white' stroke-opacity='0.65' stroke-width='1.6'/%3E%3C/svg%3E");
-  animation: wave-a 2.6s linear infinite;
 }
 
 .work-feature .details.open .liquid .l1 { transform: translateY(0) }
 .work-feature .details.open .liquid .l2 { transform: translateY(0); transition-delay: .12s }
 .work-feature .details.open .liquid .l3 { transform: translateY(0); transition-delay: .24s }
-.work-feature .details.open .liquid .l1::before,
-.work-feature .details.open .liquid .l2::before,
-.work-feature .details.open .liquid .l3::before { transform: scaleY(.6) }
+.work-feature .details.open .liquid .l1::before { transform: scaleY(.6); animation: wave-a 5s linear infinite }
+.work-feature .details.open .liquid .l2::before { transform: scaleY(.6); animation: wave-b 3.6s linear infinite }
+.work-feature .details.open .liquid .l3::before { transform: scaleY(.6); animation: wave-a 2.6s linear infinite }
 
-@keyframes wave-a { to { background-position-x: -600px } }
-@keyframes wave-b { to { background-position-x: 600px } }
+@keyframes wave-a { from { translate: 0 0 } to { translate: -600px 0 } }
+@keyframes wave-b { from { translate: -600px 0 } to { translate: 0 0 } }
 
 .liquid::before {
   content: ""; position: absolute; inset: auto 0 0 0; height: 70%;

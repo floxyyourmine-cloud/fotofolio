@@ -8,11 +8,17 @@
 .nav-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px }
 
 .brand, nav, .menu-btn {
-  background: linear-gradient(135deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .04) 52%, rgba(255, 255, 255, .09) 100%);
+  background:
+    radial-gradient(140% 100% at 20% 0%, rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, .04) 55%, transparent 80%),
+    linear-gradient(160deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .05) 55%, rgba(255, 255, 255, .12) 100%);
   backdrop-filter: blur(22px) saturate(210%) brightness(1.12);
   -webkit-backdrop-filter: blur(22px) saturate(210%) brightness(1.12);
-  border: 1px solid rgba(255, 255, 255, .24);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, .38), inset 0 1px 1px rgba(255, 255, 255, .55), inset 0 -1px 1px rgba(255, 255, 255, .12), inset 0 0 24px rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .30);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, .42),
+    inset 0 1.5px 1px rgba(255, 255, 255, .68),
+    inset 1px 0 0 rgba(255, 255, 255, .20),
+    inset 0 -1px 1px rgba(255, 255, 255, .16);
 }
 
 .brand {
@@ -32,8 +38,9 @@ nav a {
 nav a::before { display: none }
 nav a:hover { color: var(--ink) }
 nav a.active {
-  color: #fff; background: rgba(255, 255, 255, .16);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .5), inset 0 -1px 1px rgba(255, 255, 255, .1), 0 2px 12px rgba(255, 255, 255, .08);
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .11) 100%);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .74), inset 0 -1px 1px rgba(255, 255, 255, .16), 0 4px 14px rgba(0, 0, 0, .24);
 }
 nav a:active { scale: 1.12 }
 
@@ -51,27 +58,32 @@ nav a:focus-visible, .menu-btn:focus-visible { outline: 2px solid #fff; outline-
 
 @media (hover: hover) and (pointer: fine) {
   nav a:hover {
-    color: #fff; background: rgba(255, 255, 255, .13);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .45); scale: 1.16;
+    color: #fff;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, .07) 100%);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .58); scale: 1.16;
   }
   .brand:hover { scale: 1.05 }
 }
 
 @media (max-width: 860px) {
-  .menu-btn { display: inline-flex; align-items: center; border-radius: 999px }
+  .nav { padding-block: 6px }
+  .nav-in { min-height: 54px }
+  .brand { padding: 7px 16px }
+  .menu-btn { display: inline-flex; align-items: center; border-radius: 999px; min-height: 38px; padding: 0 16px; font-size: .86rem }
   nav {
-    display: none; position: absolute; top: 72px; left: var(--pad); right: var(--pad);
-    flex-direction: column; gap: 0;
+    display: none; position: absolute; top: 66px; left: var(--pad); right: var(--pad);
+    flex-direction: column; gap: 2px;
     background: linear-gradient(135deg, rgba(255, 255, 255, .17) 0%, rgba(255, 255, 255, .05) 55%, rgba(255, 255, 255, .1) 100%);
     backdrop-filter: blur(26px) saturate(210%) brightness(1.12);
     -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.12);
-    border: 1px solid rgba(255, 255, 255, .26); border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, .26); border-radius: 22px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, .65), inset 0 1px 1px rgba(255, 255, 255, .25);
     padding: 8px;
   }
-  nav.open { display: flex }
-  nav a { padding: 13px 16px; border-bottom: 0; border-radius: 16px }
+  nav.open { display: flex; animation: nav-drop .22s cubic-bezier(.22, 1, .36, 1) }
+  nav a { padding: 12px 16px; border-bottom: 0; border-radius: 14px; text-align: center }
 }
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-8px) scale(.98) } to { opacity: 1; transform: none } }
 
 @media (max-width: 480px) {
   .brand span { display: none }
