@@ -17,12 +17,14 @@ html.lite {
   -webkit-backdrop-filter: none !important;
 }
 
-.lite .brand, .lite nav, .lite .menu-btn {
-  background:
-    radial-gradient(130% 100% at 20% 0%, rgba(255, 255, 255, .20) 0%, transparent 65%),
-    linear-gradient(160deg, rgba(64, 66, 82, .84), rgba(26, 27, 36, .84));
-  border-color: rgba(255, 255, 255, .30);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .42), inset 0 1.5px 1px rgba(255, 255, 255, .56), inset 0 -1px 0 rgba(255, 255, 255, .14);
+@media (max-width: 860px) {
+  .lite .brand, .lite nav, .lite .menu-btn {
+    background:
+      radial-gradient(130% 100% at 20% 0%, rgba(255, 255, 255, .20) 0%, transparent 65%),
+      linear-gradient(160deg, rgba(64, 66, 82, .84), rgba(26, 27, 36, .84));
+    border-color: rgba(255, 255, 255, .30);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .42), inset 0 1.5px 1px rgba(255, 255, 255, .56), inset 0 -1px 0 rgba(255, 255, 255, .14);
+  }
 }
 .lite .nav { box-shadow: none }
 
@@ -63,6 +65,7 @@ html.lite {
   content-visibility: auto;
   contain-intrinsic-size: auto 520px;
 }
+.lite .h-panel { content-visibility: visible }
 .lite .work { contain: layout style }
 html.light.lite #vanta-bg {
   filter: none !important;
@@ -70,5 +73,5 @@ html.light.lite #vanta-bg {
   background:
     radial-gradient(ellipse 70% 50% at 20% 15%, rgba(210, 212, 224, .55), transparent 70%),
     radial-gradient(ellipse 60% 45% at 85% 60%, rgba(220, 222, 232, .45), transparent 70%),
-    #f5f5f7;
+    #e9ecf4;
 }

@@ -54,10 +54,13 @@
 .lite .word.is-in { transform: translateY(0); opacity: 1 }
 
 .fx-reveal {
-  opacity: 0; transform: translateY(20px);
-  transition: opacity .5s cubic-bezier(.22, 1, .36, 1) calc(var(--fi, 0) * 50ms), transform .5s cubic-bezier(.22, 1, .36, 1) calc(var(--fi, 0) * 50ms);
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .55s cubic-bezier(.16, 1, .36, 1) calc(var(--fi, 0) * 50ms), transform .55s cubic-bezier(.16, 1, .36, 1) calc(var(--fi, 0) * 50ms);
 }
-.fx-reveal.is-in { opacity: 1; transform: translateY(0) }
+.fx-reveal.fx-center { transform: scale(.93) }
+.fx-reveal.fx-side { transform: translateX(42px) }
+.fx-reveal.fx-side:nth-child(even) { transform: translateX(-42px) }
+.fx-reveal.is-in { opacity: 1; transform: none }
 
 .portrait-card, .hero-text { translate: 0 var(--py, 0px); will-change: translate }
 .shot { position: relative; aspect-ratio: 16/9 }

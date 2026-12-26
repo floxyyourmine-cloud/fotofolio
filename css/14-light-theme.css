@@ -53,42 +53,104 @@ html.light .theme-toggle .icon-sun { display: none }
 html.light .theme-toggle .icon-moon { display: block }
 
 @media (max-width: 860px) {
-  .theme-toggle { width: 100%; padding: 12px 16px; border-radius: 14px; margin-top: 4px }
+  .theme-toggle { padding: 7px 12px; font-size: .8rem; min-height: 36px }
+}
+@media (max-width: 480px) {
+  .theme-toggle .theme-label { display: none }
+  .theme-toggle { padding: 8px }
 }
 
-/* Tema Putih-Hitam */
+/* Tema Putih-Hitam (Liquid Glass) */
 html.light {
   color-scheme: light;
-  --bg: #f5f5f7;
+  --bg: #e9ecf4;
   --ink: #0b0b0e;
-  --muted: #52525e;
-  --line: rgba(0, 0, 0, .12);
+  --muted: #4b4b58;
+  --line: rgba(0, 0, 0, .11);
   --accent: #0b0b0e;
   --accent-soft: rgba(0, 0, 0, .06);
   --glass-bg:
-    radial-gradient(120% 80% at 12% 0%, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .62) 55%, rgba(240, 240, 245, .7) 100%);
-  --glass-border: rgba(0, 0, 0, .14);
+    radial-gradient(130% 90% at 14% 0%, rgba(255, 255, 255, .82) 0%, rgba(255, 255, 255, .36) 48%, rgba(255, 255, 255, .18) 100%),
+    linear-gradient(155deg, rgba(255, 255, 255, .58) 0%, rgba(244, 246, 252, .28) 52%, rgba(255, 255, 255, .48) 100%);
+  --glass-border: rgba(255, 255, 255, .85);
   --glass-shadow:
-    0 18px 42px rgba(0, 0, 0, .08),
-    inset 0 1.5px 0 rgba(255, 255, 255, .95),
-    inset 0 -1px 0 rgba(0, 0, 0, .06);
+    0 20px 46px rgba(18, 22, 36, .11),
+    0 2px 8px rgba(18, 22, 36, .05),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 1.5px 0 0 rgba(255, 255, 255, .82),
+    inset -1px 0 0 rgba(255, 255, 255, .48),
+    inset 0 -1.5px 1px rgba(0, 0, 0, .07);
 }
 
-html.light #vanta-bg {
-  filter: invert(1) hue-rotate(180deg);
-  opacity: .34;
+html.light body::before {
+  filter: invert(1);
+  opacity: .055;
 }
-
-html.light .brand,
-html.light nav,
-html.light .menu-btn {
+html.light .portal-white { background: #050507 }
+html.light nav a.active::after {
   background:
-    radial-gradient(140% 100% at 20% 0%, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .72) 60%, rgba(242, 242, 247, .82) 100%);
+    radial-gradient(circle 1.6px at 7px 7px, #ffffff 95%, transparent),
+    radial-gradient(circle 1.6px at 15px 7px, #ffffff 95%, transparent),
+    #0b0b0e;
+}
+html.light #vanta-bg {
+  filter: invert(1) hue-rotate(180deg) contrast(1.08);
+  opacity: .46;
+}
+
+html.light #about .prose,
+html.light #skills .prose,
+html.light #education .edu-stack>div,
+html.light #contact .contact-stack,
+html.light .section-aside,
+html.light .project,
+html.light .work,
+html.light .quote-card {
+  backdrop-filter: blur(26px) saturate(210%) brightness(1.05);
+  -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.05);
+}
+
+@media (min-width: 861px) {
+  html.light .nav-in {
+    background:
+      radial-gradient(140% 100% at 18% 0%, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, .38) 55%, rgba(255, 255, 255, .22) 100%),
+      linear-gradient(160deg, rgba(255, 255, 255, .62) 0%, rgba(242, 244, 252, .32) 55%, rgba(255, 255, 255, .52) 100%);
+    backdrop-filter: blur(24px) saturate(215%) brightness(1.06);
+    -webkit-backdrop-filter: blur(24px) saturate(215%) brightness(1.06);
+    border-color: rgba(255, 255, 255, .88);
+    box-shadow:
+      0 14px 34px rgba(18, 22, 36, .11),
+      inset 0 2px 1px rgba(255, 255, 255, 1),
+      inset 1px 0 0 rgba(255, 255, 255, .78),
+      inset 0 -1.5px 1px rgba(0, 0, 0, .07);
+  }
+}
+@media (max-width: 860px) {
+  html.light .brand,
+  html.light nav,
+  html.light .menu-btn {
+    background:
+      radial-gradient(140% 100% at 18% 0%, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, .42) 60%, rgba(255, 255, 255, .28) 100%);
+    border-color: rgba(255, 255, 255, .88);
+    box-shadow:
+      0 12px 30px rgba(18, 22, 36, .10),
+      inset 0 2px 1px rgba(255, 255, 255, 1);
+  }
+}
+html.light .brand-pill {
+  color: #0b0b0e;
+  background: rgba(0, 0, 0, .07);
   border-color: rgba(0, 0, 0, .14);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, .09),
-    inset 0 1.5px 1px rgba(255, 255, 255, .95),
-    inset 0 -1px 1px rgba(0, 0, 0, .06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+html.light .stat-icon {
+  color: #0b0b0e;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .75) 0%, rgba(255, 255, 255, .36) 100%);
+  border-color: rgba(255, 255, 255, .88);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 1), 0 8px 18px rgba(18, 22, 36, .08);
+}
+html.light .portrait-spotlight {
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .45) 38%, transparent 72%);
 }
 html.light nav a { color: rgba(11, 11, 14, .68) }
 html.light nav a:hover {
@@ -119,9 +181,12 @@ html.light .status-dot {
 
 html.light .section-num { color: #18181d }
 html.light .skill-card {
-  background: rgba(255, 255, 255, .72);
-  border-color: rgba(0, 0, 0, .12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 6px 16px rgba(0, 0, 0, .04);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .64) 0%, rgba(255, 255, 255, .3) 100%);
+  border-color: rgba(255, 255, 255, .82);
+  box-shadow:
+    0 10px 24px rgba(18, 22, 36, .06),
+    inset 0 1.5px 0 rgba(255, 255, 255, .98),
+    inset 0 -1px 0 rgba(0, 0, 0, .05);
 }
 html.light .bar-track { background: rgba(0, 0, 0, .1) }
 html.light .bar-fill {
@@ -130,8 +195,11 @@ html.light .bar-fill {
 }
 
 html.light .chip {
-  background: rgba(255, 255, 255, .75);
-  border-color: rgba(0, 0, 0, .14);
+  background: rgba(255, 255, 255, .52);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border-color: rgba(255, 255, 255, .8);
+  box-shadow: 0 4px 12px rgba(18, 22, 36, .06), inset 0 1px 0 rgba(255, 255, 255, .95);
 }
 html.light .chip:hover { border-color: rgba(0, 0, 0, .34) }
 html.light .chip.is-on { color: #fff; background: #0b0b0e; border-color: #0b0b0e }
@@ -186,6 +254,17 @@ html.light .details-pad,
 html.light .details dt,
 html.light .details dd,
 html.light .details a { color: #18181d }
+html.light .contact-form input,
+html.light .contact-form textarea {
+  background: rgba(255, 255, 255, .65);
+  border-color: rgba(0, 0, 0, .16);
+  color: #0b0b0e;
+}
+html.light .contact-form input:focus,
+html.light .contact-form textarea:focus {
+  background: rgba(255, 255, 255, .92);
+  border-color: rgba(0, 0, 0, .38);
+}
 
 /* Folder warna putih di Mode Putih */
 html.light .folder-tab {
@@ -219,9 +298,7 @@ html.light .folder-peek:hover .folder-front {
 }
 html:not(.light) .portrait-alt-dark { display: none }
 html.light .portrait-alt-light { display: none }
-html.light .portrait-wrap {
-  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .95) 0%, rgba(232, 232, 238, .92) 75%);
-}
+html.light .portrait-wrap { background: transparent }
 html.light .folder-peek:hover .folder-sheets img {
   border-color: rgba(0, 0, 0, .42);
   box-shadow: 0 14px 24px rgba(0, 0, 0, .22);
@@ -235,6 +312,15 @@ html.light .cert-item:hover {
   background: rgba(255, 255, 255, .95);
   border-color: rgba(0, 0, 0, .28);
   box-shadow: 0 12px 26px rgba(0, 0, 0, .1);
+}
+html.light .cert-item.is-featured {
+  border-color: rgba(0, 0, 0, .35);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .65) 100%);
+  box-shadow: 0 12px 28px rgba(18, 22, 36, .12), inset 0 1.5px 0 #ffffff;
+}
+html.light .cert-badge {
+  color: #ffffff;
+  background: #0b0b0e;
 }
 html.light .cert-shot { border-color: rgba(0, 0, 0, .14) }
 html.light .lottie-feature { border-color: rgba(0, 0, 0, .16); filter: invert(1) }

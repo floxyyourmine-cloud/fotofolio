@@ -10,16 +10,16 @@
       entries.forEach(function (en) { en.target.classList.toggle('is-in', en.isIntersecting); });
     }, { threshold: 0.05 });
 
-    document.querySelectorAll('.project, .work, .quote-card').forEach(function (el) {
+    document.querySelectorAll('.quote-card, #contact .contact-form').forEach(function (el) {
       el.classList.add('fx-reveal'); obs.observe(el);
     });
-    ['.log', '.contacts', '.skills-grid'].forEach(function (sel) {
-      var list = document.querySelector(sel);
-      if (!list) return;
-      list.querySelectorAll('li, .skill-card').forEach(function (item, idx) {
-        item.classList.add('fx-reveal');
-        item.style.setProperty('--fi', idx);
-        obs.observe(item);
+    ['.contacts', '.skills-grid'].forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (list) {
+        list.querySelectorAll('li, .skill-card').forEach(function (item, idx) {
+          item.classList.add('fx-reveal');
+          item.style.setProperty('--fi', idx);
+          obs.observe(item);
+        });
       });
     });
   }
@@ -29,24 +29,25 @@
     var animate = Motion.animate, inView = Motion.inView, stagger = Motion.stagger;
     var canHover = !window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    document.querySelectorAll('.project, .work, .quote-card').forEach(function (card) {
+    // Contact & Quote muncul dari bawah
+    document.querySelectorAll('.quote-card, #contact .contact-form').forEach(function (card) {
       card.style.opacity = '0';
       inView(card, function () {
-        animate(card, { opacity: [0, 1], y: [24, 0] }, { duration: 0.6, easing: [0.22, 1, 0.36, 1] });
-        return function () { animate(card, { opacity: 0, y: 24 }, { duration: 0.3, easing: 'ease-in' }); };
+        animate(card, { opacity: [0, 1], y: [28, 0] }, { duration: 0.6, easing: [0.22, 1, 0.36, 1] });
+        return function () { animate(card, { opacity: 0, y: 28 }, { duration: 0.3, easing: 'ease-in' }); };
       }, { amount: 0.08 });
     });
 
-    ['.log', '.contacts', '.skills-grid'].forEach(function (sel) {
-      var list = document.querySelector(sel);
-      if (!list) return;
-      var items = list.querySelectorAll('li, .skill-card');
-      if (!items.length) return;
-      items.forEach(function (item) { item.style.opacity = '0'; });
-      inView(list, function () {
-        animate(items, { opacity: [0, 1], y: [14, 0] }, { duration: 0.45, delay: stagger(0.06), easing: [0.22, 1, 0.36, 1] });
-        return function () { animate(items, { opacity: 0, y: 14 }, { duration: 0.25, easing: 'ease-in' }); };
-      }, { amount: 0.1 });
+    ['.contacts', '.skills-grid'].forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (list) {
+        var items = list.querySelectorAll('li, .skill-card');
+        if (!items.length) return;
+        items.forEach(function (item) { item.style.opacity = '0'; });
+        inView(list, function () {
+          animate(items, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, delay: stagger(0.06), easing: [0.22, 1, 0.36, 1] });
+          return function () { animate(items, { opacity: 0, y: 18 }, { duration: 0.25, easing: 'ease-in' }); };
+        }, { amount: 0.1 });
+      });
     });
 
     if (!canHover) return;

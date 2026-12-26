@@ -1,3 +1,109 @@
+/* Portal scroll zoom-through PORTOFOLIO */
+.portal-section {
+  position: relative; height: 175vh; margin-top: -20px; margin-bottom: -14vh; pointer-events: none;
+}
+.portal-sticky {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  display: grid; place-items: center;
+}
+.portal-white {
+  position: absolute; left: var(--pox, 48%); top: 50%;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: #e9ecf4;
+  transform: translate(-50%, -50%) scale(var(--pw, 0));
+  opacity: var(--pwo, 0);
+  pointer-events: none; will-change: transform, opacity;
+}
+.portal-word {
+  position: relative; z-index: 1;
+  font-family: "Outfit", var(--font);
+  font-size: clamp(3.1rem, 12.5vw, 10.5rem);
+  font-weight: 900; letter-spacing: -.02em; line-height: 1;
+  color: var(--ink); white-space: nowrap; user-select: none;
+  transform-origin: var(--pox, 46.5%) 50%;
+  transform: scale(var(--pz, 1));
+  opacity: var(--po, 1);
+  will-change: transform, opacity;
+}
+
+/* Deretan 3 folder di atas galeri */
+.folder-trio {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 240px));
+  justify-content: center; gap: 20px; margin: 0 0 28px;
+}
+@media (max-width: 780px) {
+  .folder-trio { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px }
+  .portal-section { height: 115vh }
+}
+
+/* Horizontal scroll track untuk Projects -> Education & Experience */
+.h-scroll-wrap {
+  position: relative;
+  width: 100%;
+}
+.h-sticky {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  display: flex; align-items: center;
+  padding-top: 68px;
+}
+.h-track {
+  display: flex; align-items: center; gap: clamp(32px, 5vw, 72px);
+  padding-inline: var(--pad);
+  will-change: transform;
+}
+.h-panel {
+  flex: 0 0 auto; border-bottom: 0 !important; padding-block: 12px !important;
+  max-height: calc(100vh - 92px); overflow-y: auto; scrollbar-width: none;
+}
+.h-panel::-webkit-scrollbar { display: none }
+#projects.h-panel {
+  display: flex; align-items: center; gap: clamp(24px, 4vw, 48px);
+  max-width: none; margin: 0; padding-inline: 0;
+}
+#projects.h-panel .wide-head {
+  flex: 0 0 min(320px, 78vw); margin-bottom: 0;
+}
+#projects.h-panel .folder-trio {
+  flex: 0 0 auto; margin: 0;
+}
+#projects.h-panel .filters { display: none }
+#projects.h-panel .showcase {
+  display: flex; flex-direction: row; align-items: stretch; gap: 18px;
+}
+#projects.h-panel .work {
+  flex: 0 0 min(340px, 80vw);
+}
+#projects.h-panel .work-feature {
+  flex: 0 0 min(620px, 86vw);
+  grid-template-columns: 1.05fr 1fr;
+}
+#projects.h-panel .work.is-open {
+  flex: 0 0 min(780px, 90vw);
+}
+#education.h-panel {
+  display: grid; grid-template-columns: min(260px, 75vw) minmax(min(540px, 86vw), 920px);
+  gap: 24px; align-items: center;
+  max-width: none; margin: 0; padding-inline: 0; padding-right: var(--pad) !important;
+}
+#education.h-panel .section-aside { position: static }
+#education.h-panel .edu-stack {
+  display: grid; grid-template-columns: 1.35fr .85fr; gap: 20px; align-items: start;
+}
+#education.h-panel .prose-p { font-size: .9rem; margin-bottom: 12px }
+#education.h-panel .log {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px;
+}
+#education.h-panel .log li { padding: 11px 0 }
+#education.h-panel .log li strong { font-size: .94rem }
+#education.h-panel .log li p { font-size: .84rem; line-height: 1.45 }
+
+@media (max-width: 860px) {
+  #projects.h-panel .work-feature { flex: 0 0 84vw; grid-template-columns: 1fr }
+  #education.h-panel { grid-template-columns: 86vw; gap: 12px; align-items: start }
+  #education.h-panel .edu-stack { grid-template-columns: 1fr; gap: 14px }
+  #education.h-panel .log { grid-template-columns: 1fr }
+}
+
 /* Showcase: karya, kreasi, prestasi */
 .section.wide { display: block }
 .wide-head { margin-bottom: 28px }
@@ -114,6 +220,18 @@
   transform: translateY(-4px);
   box-shadow: 0 14px 28px rgba(0, 0, 0, .45);
 }
+.cert-item.is-featured {
+  position: relative;
+  border-color: rgba(255, 255, 255, .42);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .04) 100%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.cert-badge {
+  align-self: flex-start;
+  font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: #050507; background: #ffffff;
+  padding: 2px 9px; border-radius: 999px;
+}
 .cert-drawer:not([hidden]) .cert-item {
   animation: cardSpreadIn .74s cubic-bezier(.16, 1, .3, 1) both;
 }
@@ -122,6 +240,8 @@
 .cert-drawer:not([hidden]) .cert-item:nth-child(3) { animation-delay: .20s }
 .cert-drawer:not([hidden]) .cert-item:nth-child(4) { animation-delay: .27s }
 .cert-drawer:not([hidden]) .cert-item:nth-child(5) { animation-delay: .34s }
+.cert-drawer:not([hidden]) .cert-item:nth-child(6) { animation-delay: .41s }
+.cert-drawer:not([hidden]) .cert-item:nth-child(7) { animation-delay: .48s }
 @media (prefers-reduced-motion: reduce) {
   .cert-drawer:not([hidden]), .cert-drawer:not([hidden]) .cert-item { animation: none }
   .folder-peek, .folder-sheets img, .folder-front, .cert-item { transition: none }

@@ -1,5 +1,5 @@
-/* Liquid glass surfaces & sections 01-04 */
-.hero-text, #about .prose, #journey>div:not(.section-aside), #contact>div:not(.section-aside),
+/* Liquid glass surfaces & sections 01-05 */
+#about .prose, #skills .prose, #education .edu-stack>div, #contact .contact-stack,
 .section-aside, .project, .work {
   background: var(--glass-bg);
   backdrop-filter: blur(24px) saturate(195%) brightness(1.08);

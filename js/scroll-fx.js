@@ -7,15 +7,6 @@
   var LENIS_SRC = 'https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js';
   var preloader = document.getElementById('preloader');
   var lenis = null, pendingHeadings = [], armed = false, pageStarted = false;
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      var id = anchor.getAttribute('href'), target = id && id !== '#' ? document.querySelector(id) : null;
-      if (!target) return;
-      e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { offset: -64 });
-      else window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 64, behavior: 'smooth' });
-    });
-  });
 
   function splitWords(el) {
     var text = el.textContent.trim();

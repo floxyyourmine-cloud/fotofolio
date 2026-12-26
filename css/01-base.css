@@ -35,6 +35,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 body.loading { overflow: hidden }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  opacity: .065;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Cpath d='M-20 80c90-40 160 30 240-10s130-60 220-10'/%3E%3Cpath d='M-20 155c110-45 170 40 250-5s120-55 210 5'/%3E%3Cpath d='M-20 235c95-35 165 45 245 0s125-50 215 10'/%3E%3Cpath d='M-20 315c105-40 175 35 255-10s115-45 205 15'/%3E%3Cpath d='M40 440c35-85-25-155 15-235s60-130 15-225'/%3E%3Cpath d='M290 440c40-95-30-165 10-245s55-120 10-215'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 420px 420px;
+}
 
 #vanta-bg, #starfield {
   position: fixed;
