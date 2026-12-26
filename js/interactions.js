@@ -149,22 +149,54 @@
     });
   }
 
-  // Toggle daftar sertifikat & galeri kreasi
-  document.querySelectorAll('[data-cert-toggle]').forEach(function (btn) {
-    var drawer = document.getElementById(btn.getAttribute('data-cert-toggle'));
+  // Toggle daftar sertifikat & galeri kreasi (modal overlay agar tidak terpotong track horizontal)
+  var openDrawers = [];
+  function setDrawerState(drawer, btn, open) {
     if (!drawer) return;
-    var closedLabel = btn.textContent;
-    var openLabel = btn.getAttribute('data-open-label') || 'Tutup Sertifikat';
-    var card = btn.closest('.work');
-    btn.addEventListener('click', function () {
-      var open = drawer.hidden;
-      drawer.hidden = !open;
-      if (card) card.classList.toggle('is-open', open);
+    drawer.hidden = !open;
+    if (btn) {
+      var closedLabel = btn.getAttribute('data-closed-label') || btn.textContent;
+      var openLabel = btn.getAttribute('data-open-label') || 'Tutup Sertifikat';
       btn.setAttribute('aria-expanded', open);
       btn.textContent = open ? openLabel : closedLabel;
-      if (typeof syncHScrollSize === 'function') syncHScrollSize();
-      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    }
+    if (open) {
+      if (openDrawers.indexOf(drawer) < 0) openDrawers.push(drawer);
+    } else {
+      openDrawers = openDrawers.filter(function (d) { return d !== drawer; });
+    }
+  }
+
+  document.querySelectorAll('[data-cert-toggle]').forEach(function (btn) {
+    var id = btn.getAttribute('data-cert-toggle');
+    var drawer = document.getElementById(id);
+    if (!drawer) return;
+    btn.setAttribute('data-closed-label', btn.textContent);
+    // Pindahkan ke document.body agar position: fixed bebas dari transform .h-track
+    document.body.appendChild(drawer);
+
+    btn.addEventListener('click', function () {
+      setDrawerState(drawer, btn, drawer.hidden);
     });
+
+    drawer.addEventListener('click', function (e) {
+      if (e.target === drawer) setDrawerState(drawer, btn, false);
+    });
+
+    var closeBtn = drawer.querySelector('[data-cert-close]');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        setDrawerState(drawer, btn, false);
+      });
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && openDrawers.length) {
+      var last = openDrawers[openDrawers.length - 1];
+      var btn = document.querySelector('[data-cert-toggle="' + last.id + '"]');
+      setDrawerState(last, btn, false);
+    }
   });
 
   // Klik preview folder ikut membuka galeri/sertifikat
