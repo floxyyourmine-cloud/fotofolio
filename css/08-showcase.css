@@ -184,31 +184,47 @@
 #education.h-panel .log li p { font-size: .84rem; line-height: 1.45 }
 
 @media (max-width: 860px) {
-  .h-sticky { padding-top: 62px }
+  .h-sticky { padding-top: 60px }
   #projects.h-panel {
-    flex-direction: column; align-items: stretch; gap: 12px;
+    flex-direction: column; align-items: stretch; gap: 10px;
     width: calc(100vw - var(--pad) * 2);
   }
-  #projects.h-panel .projects-intro { flex: none; width: 100%; gap: 10px }
+  #projects.h-panel .projects-intro { flex: none; width: 100%; gap: 8px }
   #projects.h-panel .section-sub { display: none }
   #projects.h-panel .folder-trio { gap: 8px }
-  #projects.h-panel .folder-trio .folder-peek { height: 76px }
-  #projects.h-panel .folder-trio .folder-sheets img { height: 44px }
-  #projects.h-panel .folder-trio .folder-front { height: 34px; padding: 5px 8px }
-  .blocks-stage { flex: none; width: 100%; gap: 10px }
-  .blocks-viewport { height: 348px }
+  #projects.h-panel .folder-trio .folder-peek { height: 70px }
+  #projects.h-panel .folder-trio .folder-sheets img { height: 40px }
+  #projects.h-panel .folder-trio .folder-front { height: 32px; padding: 4px 8px }
+  .blocks-stage { flex: none; width: 100%; gap: 8px }
+  .blocks-viewport { height: clamp(365px, 50vh, 405px) }
   .blocks-group { grid-template-columns: 1fr; gap: 0; inset: 4px 0 }
   .blocks-group .work { padding: 14px; border-radius: 18px }
-  .blocks-group .work-feature .shot { aspect-ratio: 16 / 7.5 }
+  .blocks-group .work-feature .shot { aspect-ratio: 16 / 7.2 }
   .blocks-btn { padding: 6px 14px; font-size: .82rem }
   #education.h-panel {
-    grid-template-columns: 1fr; gap: 12px; align-items: start;
+    grid-template-columns: 1fr; gap: 10px; align-items: start;
     width: calc(100vw - var(--pad) * 2);
-    max-height: calc(100vh - 82px); overflow-y: auto; overscroll-behavior: contain;
     padding-right: 0 !important;
   }
-  #education.h-panel .edu-stack { grid-template-columns: 1fr; gap: 12px }
-  #education.h-panel .log { grid-template-columns: 1fr }
+  #education.h-panel .section-aside { padding: 0 !important }
+  #education.h-panel .section-sub,
+  #education.h-panel .prose-p { display: none }
+  #education.h-panel .edu-stack { grid-template-columns: 1fr; gap: 10px }
+  #education.h-panel .edu-stack > div { padding: 14px; border-radius: 18px }
+  #education.h-panel .log { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px }
+  #education.h-panel .log li { padding: 8px 0 }
+  #education.h-panel .log-meta { margin-bottom: 3px; gap: 6px }
+  #education.h-panel .log-meta time { font-size: .7rem }
+  #education.h-panel .log-tag { font-size: .66rem; padding: 1px 7px }
+  #education.h-panel .log li strong { font-size: .82rem; line-height: 1.25 }
+  #education.h-panel .log li p {
+    font-size: .74rem; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  #education.h-panel .work-certs { padding: 14px; border-radius: 18px; gap: 6px }
+  #education.h-panel .work-certs p,
+  #education.h-panel .work-certs .tags,
+  #education.h-panel .work-certs .folder-peek { display: none }
 }
 
 /* Showcase: karya, kreasi, prestasi */

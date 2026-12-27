@@ -91,6 +91,7 @@
   }
 
   function setActiveLink(targetHref) {
+    if (currentActive && currentActive.getAttribute('href') === targetHref) return;
     var matched = null;
     links.forEach(function (a) {
       var on = a.getAttribute('href') === targetHref;
@@ -100,6 +101,7 @@
     });
     if (matched) moveNavPill(matched, false);
   }
+  window.Finza.setActiveNav = setActiveLink;
 
   if (nav && links.length) {
     var initial = nav.querySelector('a.active') || links[0];

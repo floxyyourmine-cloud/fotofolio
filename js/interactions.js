@@ -486,6 +486,10 @@
         lastTx = txRounded;
         hTrack.style.transform = 'translate3d(' + txRounded + 'px, 0, 0)';
       }
+      if (hTop <= 0 && hTop > -hTotalScroll && F.setActiveNav) {
+        if (scrolled >= hPortalSpan + hPauseSpan + hMaxX * 0.45) F.setActiveNav('#education');
+        else if (scrolled >= hPortalSpan * 0.65) F.setActiveNav('#projects');
+      }
     }
 
     // 4. Tulis transisi portal PORTOFOLIO (lewati jika sudah stabil di 0 atau 1)
