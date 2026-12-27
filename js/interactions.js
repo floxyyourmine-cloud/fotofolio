@@ -175,7 +175,7 @@
       var f = btn.getAttribute('data-filter-jump');
       if (f === 'web') {
         if (!isMobileLayout() && hWrap) {
-          var wrapTop = hWrap.getBoundingClientRect().top + window.pageYOffset;
+          var wrapTop = hWrap.getBoundingClientRect().top + window.pageYOffset + hPortalSpan;
           if (F.lenis && F.lenis.scrollTo) F.lenis.scrollTo(wrapTop, { duration: 0.7 });
           else window.scrollTo({ top: wrapTop, behavior: F.reduceMotion ? 'auto' : 'smooth' });
         }
@@ -370,23 +370,24 @@
     barObs.observe(skillBars);
   }
 
-  // Horizontal scroll track untuk Projects (dengan slide 3-3 otomatis saat scroll) -> Education & Experience
+  // Horizontal scroll track untuk Projects (masuk dari kanan setelah portal -> slide 3-3 -> Education & Experience)
   var hWrap = document.getElementById('h-scroll-wrap');
   var hTrack = document.getElementById('h-track');
-  var hPauseSpan = 0, hMaxX = 0, hTotalScroll = 0, hRaf = 0;
+  var hPortalSpan = 0, hPauseSpan = 0, hMaxX = 0, hTotalScroll = 0, hRaf = 0;
 
   function syncHScrollSize() {
     if (!hWrap || !hTrack) return;
     if (typeof syncBlocksMode === 'function') syncBlocksMode();
     if (isMobileLayout()) {
-      hPauseSpan = 0; hMaxX = 0; hTotalScroll = 0;
+      hPortalSpan = 0; hPauseSpan = 0; hMaxX = 0; hTotalScroll = 0;
       hWrap.style.height = '';
       hTrack.style.transform = '';
       return;
     }
+    hPortalSpan = Math.round(window.innerHeight * 0.52);
     hPauseSpan = bPages.length > 1 ? 560 : 0;
     hMaxX = Math.max(0, hTrack.scrollWidth - window.innerWidth);
-    hTotalScroll = hPauseSpan + hMaxX;
+    hTotalScroll = hPortalSpan + hPauseSpan + hMaxX;
     hWrap.style.height = (window.innerHeight + hTotalScroll) + 'px';
   }
 
@@ -396,11 +397,25 @@
     var rect = hWrap.getBoundingClientRect();
     var scrolled = Math.min(hTotalScroll, Math.max(0, -rect.top));
     var tx;
-    if (scrolled < hPauseSpan) {
+    if (scrolled < hPortalSpan) {
+      // Selama PORTOFOLIO zoom, Projects menunggu di kanan (100vw) lalu masuk mulus dari kanan
+      var enterStart = hPortalSpan * 0.55;
+      if (scrolled <= enterStart) {
+        tx = window.innerWidth;
+      } else {
+        var ep = Math.min(1, (scrolled - enterStart) / Math.max(1, hPortalSpan - enterStart));
+        var eased = 1 - Math.pow(1 - ep, 3);
+        tx = window.innerWidth * (1 - eased);
+      }
+      if (typeof goBlockSlide === 'function' && bPages.length > 1 && lastScrollPage !== 0) {
+        lastScrollPage = 0;
+        goBlockSlide(0);
+      }
+    } else if (scrolled < hPortalSpan + hPauseSpan) {
       // Tetap di posisi Projects agar perpindahan slide 3-3 (Slide 1 -> Slide 2) terlihat jelas saat di-scroll
       tx = 0;
       if (typeof goBlockSlide === 'function' && bPages.length > 1) {
-        var stageP = scrolled / hPauseSpan;
+        var stageP = (scrolled - hPortalSpan) / hPauseSpan;
         var targetPage = stageP >= 0.45 ? 1 : 0;
         if (targetPage !== lastScrollPage) {
           lastScrollPage = targetPage;
@@ -408,7 +423,7 @@
         }
       }
     } else {
-      tx = -(scrolled - hPauseSpan);
+      tx = -(scrolled - hPortalSpan - hPauseSpan);
       if (typeof goBlockSlide === 'function' && bPages.length > 1 && lastScrollPage !== bPages.length - 1) {
         lastScrollPage = bPages.length - 1;
         goBlockSlide(bPages.length - 1);
@@ -454,11 +469,11 @@
         syncHScrollSize();
         var wrapTop = hWrap.getBoundingClientRect().top + window.pageYOffset;
         if (id === '#projects') {
-          scrollTopY = wrapTop;
+          scrollTopY = wrapTop + hPortalSpan;
         } else {
           var eduEl = document.getElementById('education');
           var eduX = eduEl ? Math.min(hMaxX, eduEl.offsetLeft - 24) : hMaxX;
-          scrollTopY = wrapTop + hPauseSpan + Math.max(0, eduX);
+          scrollTopY = wrapTop + hPortalSpan + hPauseSpan + Math.max(0, eduX);
         }
       }
       if (window.Finza && window.Finza.lenis && window.Finza.lenis.scrollTo) {
