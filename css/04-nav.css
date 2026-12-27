@@ -1,4 +1,11 @@
 /* Navigasi pill liquid glass menyatu */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 120;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .45), #ffffff);
+  box-shadow: 0 0 10px rgba(255, 255, 255, .55);
+  transform-origin: left center; transform: scaleX(0);
+  pointer-events: none; will-change: transform;
+}
 .nav {
   position: sticky; top: 0; z-index: 50;
   background: transparent; border-bottom: 0; box-shadow: none;

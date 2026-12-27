@@ -77,11 +77,24 @@
     });
   });
 
-  // Sistem sorot berurutan 3-3 (Three Blocks In & Out) yang digerakkan oleh scroll
+  // Sistem sorot berurutan 3-3 (Three Blocks In & Out) yang digerakkan oleh scroll + tombol kontrol
   var bViewport = document.getElementById('blocks-viewport');
   var showcaseRoot = document.getElementById('showcase');
-  var bIndex = 0, bOutTimer = 0, bPages = [], bMobileMounted = false;
+  var bPrev = document.getElementById('blocks-prev');
+  var bNext = document.getElementById('blocks-next');
+  var bDots = Array.prototype.slice.call(document.querySelectorAll('#blocks-dots .blocks-dot'));
+  var bIndex = 0, bOutTimer = 0, bPages = [], bMobileMounted = false, lastScrollPage = 0;
   var isMobileLayout = function () { return window.innerWidth <= 860; };
+
+  function syncBlockControls() {
+    bDots.forEach(function (dot, idx) {
+      var on = idx === bIndex;
+      dot.classList.toggle('on', on);
+      dot.setAttribute('aria-selected', on);
+    });
+    if (bPrev) bPrev.disabled = bIndex <= 0;
+    if (bNext) bNext.disabled = bIndex >= bPages.length - 1;
+  }
 
   if (bViewport && showcaseRoot) {
     var allCards = Array.prototype.slice.call(showcaseRoot.children);
@@ -137,6 +150,7 @@
       var incoming = mountGroup(nextIdx, 'in');
       bViewport.appendChild(incoming);
       bIndex = nextIdx;
+      syncBlockControls();
       bOutTimer = setTimeout(function () {
         if (ghost && ghost.parentNode) ghost.remove();
         bOutTimer = 0;
@@ -144,6 +158,15 @@
     }
 
     syncBlocksMode();
+    syncBlockControls();
+    if (bPrev) bPrev.addEventListener('click', function () { goBlockSlide(bIndex - 1); });
+    if (bNext) bNext.addEventListener('click', function () { goBlockSlide(bIndex + 1); });
+    bDots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var idx = parseInt(dot.getAttribute('data-slide'), 10);
+        if (!isNaN(idx)) goBlockSlide(idx);
+      });
+    });
   }
 
   // Klik 3 folder di Projects langsung lompat ke grup/bagian terkait
@@ -379,11 +402,17 @@
       if (typeof goBlockSlide === 'function' && bPages.length > 1) {
         var stageP = scrolled / hPauseSpan;
         var targetPage = stageP >= 0.45 ? 1 : 0;
-        goBlockSlide(targetPage);
+        if (targetPage !== lastScrollPage) {
+          lastScrollPage = targetPage;
+          goBlockSlide(targetPage);
+        }
       }
     } else {
       tx = -(scrolled - hPauseSpan);
-      if (typeof goBlockSlide === 'function' && bPages.length > 1) goBlockSlide(bPages.length - 1);
+      if (typeof goBlockSlide === 'function' && bPages.length > 1 && lastScrollPage !== bPages.length - 1) {
+        lastScrollPage = bPages.length - 1;
+        goBlockSlide(bPages.length - 1);
+      }
     }
     hTrack.style.transform = 'translate3d(' + tx.toFixed(1) + 'px, 0, 0)';
   }
@@ -494,6 +523,22 @@
     window.addEventListener('resize', syncOrigin, { passive: true });
     window.addEventListener('scroll', updatePortal, { passive: true });
     renderPortal();
+  }
+
+  // Scroll progress bar di bagian paling atas viewport
+  var scrollBar = document.getElementById('scroll-progress');
+  if (scrollBar) {
+    var sbRaf = 0;
+    var renderScrollBar = function () {
+      sbRaf = 0;
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var ratio = Math.min(1, Math.max(0, window.pageYOffset / maxScroll));
+      scrollBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    };
+    var updateScrollBar = function () { if (!sbRaf) sbRaf = requestAnimationFrame(renderScrollBar); };
+    window.addEventListener('scroll', updateScrollBar, { passive: true });
+    window.addEventListener('resize', updateScrollBar, { passive: true });
+    renderScrollBar();
   }
 
   // Form pesan di bagian Contact
