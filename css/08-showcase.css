@@ -27,7 +27,7 @@
 }
 @media (max-width: 780px) {
   .folder-trio { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px }
-  .portal-section { height: 135vh; margin-bottom: 0 }
+  .portal-section { height: 145vh; margin-bottom: -145vh }
 }
 
 /* Horizontal scroll track untuk Projects -> Education & Experience */
@@ -184,36 +184,30 @@
 #education.h-panel .log li p { font-size: .84rem; line-height: 1.45 }
 
 @media (max-width: 860px) {
-  .h-scroll-wrap { height: auto !important }
-  .h-sticky {
-    position: static; height: auto; overflow: visible;
-    display: block; padding-top: 0;
-  }
-  .h-track {
-    flex-direction: column; align-items: stretch; gap: 36px;
-    padding-inline: var(--pad); transform: none !important;
-  }
+  .h-sticky { padding-top: 62px }
   #projects.h-panel {
-    flex-direction: column; align-items: stretch; gap: 20px;
+    flex-direction: column; align-items: stretch; gap: 12px;
+    width: calc(100vw - var(--pad) * 2);
   }
-  #projects.h-panel .projects-intro { flex: none; width: 100% }
-  .blocks-stage { flex: none; width: 100% }
-  .blocks-viewport { height: auto; overflow: visible; perspective: none }
-  .blocks-group {
-    position: static; inset: auto;
-    grid-template-columns: 1fr; gap: 14px;
-    animation: none !important;
-  }
-  .blocks-group + .blocks-group { margin-top: 14px }
-  .blocks-group .work { height: auto; padding: 18px; border-radius: 18px; animation: none !important }
-  .blocks-controls { display: none }
-  .blocks-group .work p { -webkit-line-clamp: unset }
-  .blocks-group .folder-peek { max-width: 240px; height: 124px }
+  #projects.h-panel .projects-intro { flex: none; width: 100%; gap: 10px }
+  #projects.h-panel .section-sub { display: none }
+  #projects.h-panel .folder-trio { gap: 8px }
+  #projects.h-panel .folder-trio .folder-peek { height: 76px }
+  #projects.h-panel .folder-trio .folder-sheets img { height: 44px }
+  #projects.h-panel .folder-trio .folder-front { height: 34px; padding: 5px 8px }
+  .blocks-stage { flex: none; width: 100%; gap: 10px }
+  .blocks-viewport { height: 348px }
+  .blocks-group { grid-template-columns: 1fr; gap: 0; inset: 4px 0 }
+  .blocks-group .work { padding: 14px; border-radius: 18px }
+  .blocks-group .work-feature .shot { aspect-ratio: 16 / 7.5 }
+  .blocks-btn { padding: 6px 14px; font-size: .82rem }
   #education.h-panel {
-    grid-template-columns: 1fr; gap: 16px; align-items: start;
+    grid-template-columns: 1fr; gap: 12px; align-items: start;
+    width: calc(100vw - var(--pad) * 2);
+    max-height: calc(100vh - 82px); overflow-y: auto; overscroll-behavior: contain;
     padding-right: 0 !important;
   }
-  #education.h-panel .edu-stack { grid-template-columns: 1fr; gap: 14px }
+  #education.h-panel .edu-stack { grid-template-columns: 1fr; gap: 12px }
   #education.h-panel .log { grid-template-columns: 1fr }
 }
 

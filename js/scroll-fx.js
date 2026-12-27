@@ -49,14 +49,14 @@
     pendingHeadings = [];
   }
   F.heroReveal = function () {
-    if (!F.lite && typeof gsap !== 'undefined') {
+    if (typeof gsap !== 'undefined') {
       var w = document.querySelectorAll('h1 .word');
       if (w.length) gsap.fromTo(w, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.06 });
     } else {
       document.querySelectorAll('h1 .word').forEach(function (w) { w.classList.add('is-in'); });
     }
   };
-  F.armHeadings = function () { armed = true; if (F.lite) cssArm(); else if (typeof ScrollTrigger !== 'undefined') gsapArm(); };
+  F.armHeadings = function () { armed = true; if (typeof ScrollTrigger !== 'undefined') gsapArm(); else cssArm(); };
 
   function gsapArm() {
     pendingHeadings.forEach(function (h) {
@@ -72,7 +72,7 @@
   }
 
   function initParallax() {
-    if (F.lite || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
     var k = window.innerWidth < 640 ? 0.5 : 1;
     function par(sel, from, to, trgSel, start, end, scrub) {
       var el = document.querySelector(sel), trg = document.querySelector(trgSel);
@@ -85,7 +85,6 @@
 
   F.registerPageInit(function () { pageStarted = true; initParallax(); });
   if (!preloader) F.heroReveal();
-  if (F.lite) return;
   F.loadScript(LENIS_SRC, function () {
     if (typeof Lenis === 'undefined') return;
     lenis = F.lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });

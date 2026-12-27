@@ -37,9 +37,7 @@ html.lite {
     #040406;
 }
 
-.lite .pl-canvas,
-.lite .pl-ghost,
-.lite .pl-glitch { display: none }
+.lite .pl-canvas { display: block }
 
 .lite .details .bw, .lite .details dl>*,
 .lite .work-feature .details.open .bw, .lite .work-feature .details.open dl>* {

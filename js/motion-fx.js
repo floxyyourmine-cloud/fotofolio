@@ -77,7 +77,6 @@
   }
 
   F.registerPageInit(function () {
-    if (F.lite) { initCssReveals(); return; }
     if (typeof Motion !== 'undefined') initMotion();
     else F.loadScript(MOTION_SRC, initMotion);
   });

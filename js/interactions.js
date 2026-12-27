@@ -77,13 +77,14 @@
     });
   });
 
-  // Sistem sorot berurutan 3-3 (Three Blocks In & Out) yang digerakkan oleh scroll + tombol kontrol
+  // Sistem sorot berurutan (3-3 di desktop, 1-1 di HP) yang digerakkan oleh scroll + tombol kontrol
   var bViewport = document.getElementById('blocks-viewport');
   var showcaseRoot = document.getElementById('showcase');
   var bPrev = document.getElementById('blocks-prev');
   var bNext = document.getElementById('blocks-next');
-  var bDots = Array.prototype.slice.call(document.querySelectorAll('#blocks-dots .blocks-dot'));
-  var bIndex = 0, bOutTimer = 0, bPages = [], bMobileMounted = false, lastScrollPage = 0;
+  var bDotsWrap = document.getElementById('blocks-dots');
+  var bDots = [];
+  var bIndex = 0, bOutTimer = 0, bPages = [], bPerPage = 0, lastScrollPage = 0;
   var isMobileLayout = function () { return window.innerWidth <= 860; };
 
   function syncBlockControls() {
@@ -96,11 +97,27 @@
     if (bNext) bNext.disabled = bIndex >= bPages.length - 1;
   }
 
+  function rebuildDots() {
+    if (!bDotsWrap) return;
+    bDotsWrap.innerHTML = '';
+    bDots = [];
+    for (var d = 0; d < bPages.length; d++) {
+      (function (idx) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'blocks-dot' + (idx === bIndex ? ' on' : '');
+        dot.setAttribute('data-slide', String(idx));
+        dot.setAttribute('aria-label', 'Slide ' + (idx + 1));
+        dot.setAttribute('aria-selected', idx === bIndex ? 'true' : 'false');
+        dot.addEventListener('click', function () { goBlockSlide(idx); });
+        bDotsWrap.appendChild(dot);
+        bDots.push(dot);
+      })(d);
+    }
+  }
+
   if (bViewport && showcaseRoot) {
     var allCards = Array.prototype.slice.call(showcaseRoot.children);
-    for (var i = 0; i < allCards.length; i += 3) {
-      bPages.push(allCards.slice(i, i + 3));
-    }
 
     function mountGroup(pageIdx, cls) {
       var g = document.createElement('div');
@@ -113,26 +130,27 @@
     }
 
     function syncBlocksMode() {
-      var mobile = isMobileLayout();
-      if (mobile === bMobileMounted && bViewport.children.length) return;
+      var perPage = isMobileLayout() ? 1 : 3;
+      if (perPage === bPerPage && bViewport.children.length) return;
+      bPerPage = perPage;
       if (bOutTimer) { clearTimeout(bOutTimer); bOutTimer = 0; }
       bPages.forEach(function (page) {
         page.forEach(function (card) { showcaseRoot.appendChild(card); });
       });
-      bViewport.innerHTML = '';
-      if (mobile) {
-        bPages.forEach(function (_, idx) {
-          bViewport.appendChild(mountGroup(idx, ''));
-        });
-      } else {
-        bIndex = 0;
-        bViewport.appendChild(mountGroup(0, 'in'));
+      bPages = [];
+      for (var i = 0; i < allCards.length; i += perPage) {
+        bPages.push(allCards.slice(i, i + perPage));
       }
-      bMobileMounted = mobile;
+      bViewport.innerHTML = '';
+      bIndex = 0;
+      lastScrollPage = 0;
+      bViewport.appendChild(mountGroup(0, 'in'));
+      rebuildDots();
+      syncBlockControls();
     }
 
     function goBlockSlide(nextIdx) {
-      if (isMobileLayout() || nextIdx === bIndex || !bPages[nextIdx]) return;
+      if (nextIdx === bIndex || !bPages[nextIdx]) return;
       if (bOutTimer) { clearTimeout(bOutTimer); bOutTimer = 0; }
       bViewport.querySelectorAll('.blocks-group.out').forEach(function (el) { el.remove(); });
 
@@ -158,15 +176,8 @@
     }
 
     syncBlocksMode();
-    syncBlockControls();
     if (bPrev) bPrev.addEventListener('click', function () { goBlockSlide(bIndex - 1); });
     if (bNext) bNext.addEventListener('click', function () { goBlockSlide(bIndex + 1); });
-    bDots.forEach(function (dot) {
-      dot.addEventListener('click', function () {
-        var idx = parseInt(dot.getAttribute('data-slide'), 10);
-        if (!isNaN(idx)) goBlockSlide(idx);
-      });
-    });
   }
 
   // Klik 3 folder di Projects langsung lompat ke grup/bagian terkait
@@ -174,7 +185,7 @@
     btn.addEventListener('click', function () {
       var f = btn.getAttribute('data-filter-jump');
       if (f === 'web') {
-        if (!isMobileLayout() && hWrap) {
+        if (hWrap) {
           var wrapTop = hWrap.getBoundingClientRect().top + window.pageYOffset + hPortalSpan;
           if (F.lenis && F.lenis.scrollTo) F.lenis.scrollTo(wrapTop, { duration: 0.7 });
           else window.scrollTo({ top: wrapTop, behavior: F.reduceMotion ? 'auto' : 'smooth' });
@@ -415,14 +426,8 @@
     if (portalSec) portalSpan = Math.max(1, portalSec.offsetHeight - window.innerHeight);
     if (!hWrap || !hTrack) return;
     if (typeof syncBlocksMode === 'function') syncBlocksMode();
-    if (isMobileLayout()) {
-      hPortalSpan = 0; hPauseSpan = 0; hMaxX = 0; hTotalScroll = 0; lastTx = null;
-      hWrap.style.height = '';
-      hTrack.style.transform = '';
-      return;
-    }
     hPortalSpan = Math.round(window.innerHeight * 0.52);
-    hPauseSpan = bPages.length > 1 ? 560 : 0;
+    hPauseSpan = bPages.length > 1 ? (isMobileLayout() ? 720 : 560) : 0;
     hMaxX = Math.max(0, hTrack.scrollWidth - window.innerWidth);
     hTotalScroll = hPortalSpan + hPauseSpan + hMaxX;
     hWrap.style.height = (window.innerHeight + hTotalScroll) + 'px';
@@ -433,7 +438,7 @@
     scrollRaf = 0;
     // 1. Batch semua pembacaan layout terlebih dahulu (mencegah layout thrashing)
     var y = window.pageYOffset || 0;
-    var hTop = (hWrap && hTrack && !isMobileLayout()) ? hWrap.getBoundingClientRect().top : 0;
+    var hTop = (hWrap && hTrack) ? hWrap.getBoundingClientRect().top : 0;
     var pTop = (portalSec && portalWord && !F.reduceMotion) ? portalSec.getBoundingClientRect().top : 0;
 
     // 2. Tulis progress bar
@@ -443,7 +448,7 @@
     }
 
     // 3. Tulis horizontal scroll track
-    if (hWrap && hTrack && !isMobileLayout()) {
+    if (hWrap && hTrack) {
       var scrolled = Math.min(hTotalScroll, Math.max(0, -hTop));
       var tx;
       if (scrolled < hPortalSpan) {
@@ -463,7 +468,7 @@
         tx = 0;
         if (typeof goBlockSlide === 'function' && bPages.length > 1) {
           var stageP = (scrolled - hPortalSpan) / hPauseSpan;
-          var targetPage = stageP >= 0.45 ? 1 : 0;
+          var targetPage = Math.min(bPages.length - 1, Math.floor(stageP * bPages.length));
           if (targetPage !== lastScrollPage) {
             lastScrollPage = targetPage;
             goBlockSlide(targetPage);
@@ -531,7 +536,7 @@
       if (!target) return;
       e.preventDefault();
       var scrollTopY = null;
-      if (hWrap && hTrack && !isMobileLayout() && (id === '#projects' || id === '#education')) {
+      if (hWrap && hTrack && (id === '#projects' || id === '#education')) {
         syncScrollMetrics();
         var wrapTop = hWrap.getBoundingClientRect().top + window.pageYOffset;
         if (id === '#projects') {
