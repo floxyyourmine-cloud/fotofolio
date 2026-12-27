@@ -27,13 +27,28 @@
 }
 .hero-text { padding: 0; background: transparent; border: 0; box-shadow: none }
 .hero-fullname {
+  font-family: var(--font-tech);
   margin: 0 0 12px; font-size: .84rem; font-weight: 600;
   letter-spacing: .04em; color: var(--muted); text-transform: uppercase;
 }
 
+@keyframes textShimmer {
+  0% { background-position: 0% 50% }
+  100% { background-position: 200% 50% }
+}
+
 h1 {
+  font-family: var(--font-display);
   font-size: clamp(3rem, 6vw, 5.2rem); line-height: .96;
   letter-spacing: -.05em; margin: 0 0 20px; font-weight: 800; color: var(--ink);
+}
+h1 .word {
+  background: linear-gradient(110deg, #ffffff 0%, #b8c0d4 28%, #ffffff 50%, #b8c0d4 72%, #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(255, 255, 255, .14));
+  animation: textShimmer 7s linear infinite;
 }
 .lead {
   font-size: clamp(1.08rem, 1.6vw, 1.26rem); line-height: 1.45;

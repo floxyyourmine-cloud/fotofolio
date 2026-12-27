@@ -15,16 +15,36 @@
   .details-pad { padding: 18px 16px }
 }
 
-.work-feature .details {
+.work-feature .details,
+.details-modal .details {
   --mk: 200, 212, 255; position: relative; display: grid; grid-template-rows: 0fr;
   max-width: none; margin-top: 0; padding-top: 0;
   border: 1px solid transparent; border-radius: 22px; overflow: hidden;
   transition: grid-template-rows .9s cubic-bezier(.22, 1, .36, 1), margin-top .9s cubic-bezier(.22, 1, .36, 1), border-color .8s, box-shadow .8s;
 }
-.work-feature .details[hidden] { display: none }
-.work-feature .details.open {
+.work-feature .details[hidden],
+.details-modal .details[hidden] { display: none }
+.work-feature .details.open,
+.details-modal .details.open {
   grid-template-rows: 1fr; margin-top: 24px; border-color: rgba(var(--mk), .34);
   box-shadow: 0 0 40px rgba(var(--mk), .12), inset 0 1px 1px rgba(255, 255, 255, .35);
+}
+.details-modal {
+  position: fixed; inset: 0; z-index: 95;
+  display: grid; place-items: center;
+  padding: clamp(16px, 4vw, 36px);
+  overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(5, 5, 8, .78);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.details-modal[hidden] { display: none }
+.details-modal-box {
+  width: min(680px, 100%);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.details-modal .details {
+  margin-top: 0 !important;
+  background: var(--glass-bg);
 }
 .details-in { min-height: 0; overflow: hidden }
 .details-pad { position: relative; z-index: 2; padding: 26px clamp(18px, 3vw, 32px) }
@@ -35,7 +55,8 @@
   transition: opacity .3s ease, filter .3s ease, transform .3s ease;
 }
 .details .bw { display: inline-block }
-.work-feature .details.open .bw, .work-feature .details.open dl>* {
+.work-feature .details.open .bw, .work-feature .details.open dl>*,
+.details-modal .details.open .bw, .details-modal .details.open dl>* {
   opacity: 1; filter: blur(0); transform: none;
   transition: opacity .9s ease calc(.7s + var(--i, 0) * .035s), filter .9s ease calc(.7s + var(--i, 0) * .035s), transform .9s cubic-bezier(.22, 1, .36, 1) calc(.7s + var(--i, 0) * .035s);
 }

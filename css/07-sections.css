@@ -15,14 +15,21 @@
 }
 .section-aside { position: sticky; top: 88px }
 .section-num {
+  font-family: var(--font-tech);
   display: inline-block; font-size: .75rem; font-weight: 700;
   letter-spacing: .1em; color: #e4e4e7; margin-bottom: 8px;
 }
 .section-sub { margin: 12px 0 0; font-size: .92rem; line-height: 1.55; color: var(--muted) }
 
 h2 {
+  font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -.03em;
   line-height: 1.15; margin: 0; font-weight: 700; color: var(--ink);
+}
+h2 .word {
+  background: linear-gradient(135deg, #ffffff 15%, #b4bccf 85%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .prose { max-width: none }

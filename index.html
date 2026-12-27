@@ -10,10 +10,10 @@
   <meta name="theme-color" content="#050507">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@800;900&display=swap" rel="stylesheet"
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Orbitron:wght@400;700;900&family=Outfit:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"
     media="print" onload="this.media='all'">
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Orbitron:wght@400;700;900&family=Outfit:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="css/01-base.css">
   <link rel="stylesheet" href="css/02-preloader.css">
@@ -273,7 +273,6 @@
 
     <section id="portfolio-portal" class="portal-section" aria-hidden="true">
       <div class="portal-sticky">
-        <div class="portal-white" id="portal-white"></div>
         <div class="portal-word" id="portal-word">PORT<span class="portal-o" id="portal-o">O</span>FOLIO</div>
       </div>
     </section>
@@ -282,14 +281,14 @@
       <div class="h-sticky">
         <div class="h-track" id="h-track">
     <section id="projects" class="section wide wrap h-panel">
-      <div class="wide-head">
-        <span class="section-num">03 / PROJECTS</span>
-        <h2>Projects &amp; Karya</h2>
-        <p class="section-sub">Galeri hasil eksplorasi dan karya pilihan: pengembangan web, game, desain visual, serta sertifikat pencapaian.
-        </p>
-      </div>
+      <div class="projects-intro">
+        <div class="wide-head">
+          <span class="section-num">03 / PROJECTS</span>
+          <h2>Projects &amp; Karya</h2>
+          <p class="section-sub">Galeri hasil eksplorasi dan karya pilihan: pengembangan web, game, desain visual, serta sertifikat pencapaian.</p>
+        </div>
 
-      <div class="folder-trio" aria-label="Kategori folder portofolio">
+        <div class="folder-trio" aria-label="Kategori folder portofolio">
         <button type="button" class="folder-peek" data-filter-jump="web" aria-label="Lihat folder Projects (3 karya)">
           <span class="folder-tab" aria-hidden="true"></span>
           <span class="folder-back" aria-hidden="true"></span>
@@ -331,6 +330,7 @@
             <span class="folder-count">7 foto</span>
           </span>
         </button>
+        </div>
       </div>
 
       <div class="filters" role="group" aria-label="Filter karya">
@@ -340,7 +340,11 @@
         <button type="button" class="chip" data-filter="prestasi" aria-pressed="false">Certificates</button>
       </div>
 
-      <div class="showcase" id="showcase">
+      <div class="blocks-stage" id="blocks-stage">
+        <div class="blocks-viewport" id="blocks-viewport"></div>
+      </div>
+
+      <div class="showcase" id="showcase" hidden>
         <!-- ===== Panduan menambah karya: salin satu <article class="work"> di bawah, lalu sesuaikan data-cat
              (web / game / kreasi / prestasi), judul, deskripsi, dan tag. ===== -->
 
@@ -406,6 +410,34 @@
             <li>JavaScript</li>
             <li>GSAP</li>
           </ul>
+        </article>
+
+        <article class="work" data-cat="kreasi">
+          <div class="work-top"><span class="work-type">UI/UX</span><span class="work-state">Unggulan</span></div>
+          <h3>Koleksi Desain UI &amp; Web</h3>
+          <p>25+ eksplorasi desain landing page, visual antarmuka modern, dan konsep situs web interaktif.</p>
+          <ul class="tags">
+            <li>UI Design</li>
+            <li>Landing Page</li>
+            <li>Visual</li>
+          </ul>
+          <div class="work-actions">
+            <a class="btn" href="assets/kreasi-ui-web-koleksi.jpg" target="_blank" rel="noopener noreferrer">Lihat Koleksi</a>
+          </div>
+        </article>
+
+        <article class="work" data-cat="prestasi">
+          <div class="work-top"><span class="work-type">Juara 1</span><span class="work-state">Nasional</span></div>
+          <h3>Web Designer Competition</h3>
+          <p>Meraih Juara 1 pada kompetisi desain website yang diselenggarakan oleh HIMATIF Politeknik Negeri Indramayu.</p>
+          <ul class="tags">
+            <li>Juara 1</li>
+            <li>HIMATIF</li>
+            <li>Web Design</li>
+          </ul>
+          <div class="work-actions">
+            <a class="btn" href="assets/sertifikat-juara1-web-himatif.jpg" target="_blank" rel="noopener noreferrer">Lihat Sertifikat</a>
+          </div>
         </article>
 
         <article class="work is-slot" data-cat="web">

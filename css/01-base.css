@@ -14,14 +14,16 @@
     inset 0 1.5px 0 rgba(255, 255, 255, .48),
     inset 1px 0 0 rgba(255, 255, 255, .16),
     inset 0 -1px 0 rgba(255, 255, 255, .12);
-  --font: "Inter", "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque", "Outfit", sans-serif;
+  --font-tech: "Space Grotesk", var(--font);
   --max: 1140px;
   --pad: clamp(20px, 5vw, 48px);
   --cell: 48px;
 }
 
 * { box-sizing: border-box }
-html { scroll-padding-top: 84px; color-scheme: dark }
+html { scroll-padding-top: 84px; color-scheme: dark; overflow-x: clip }
 html.lenis, html.lenis body { height: auto }
 .lenis.lenis-smooth { scroll-behavior: auto !important }
 .lenis.lenis-stopped { overflow: clip }
@@ -31,8 +33,9 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 400 1.0625rem/1.7 var(--font);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  transition: background-color .2s ease-out;
 }
 body.loading { overflow: hidden }
 body::before {

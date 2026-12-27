@@ -1,25 +1,19 @@
 /* Portal scroll zoom-through PORTOFOLIO */
 .portal-section {
-  position: relative; height: 175vh; margin-top: -20px; margin-bottom: -14vh; pointer-events: none;
+  position: relative; height: 150vh; margin-top: -20px; margin-bottom: 0; pointer-events: none;
 }
 .portal-sticky {
   position: sticky; top: 0; height: 100vh; overflow: hidden;
   display: grid; place-items: center;
 }
-.portal-white {
-  position: absolute; left: var(--pox, 48%); top: 50%;
-  width: 24px; height: 24px; border-radius: 50%;
-  background: #e9ecf4;
-  transform: translate(-50%, -50%) scale(var(--pw, 0));
-  opacity: var(--pwo, 0);
-  pointer-events: none; will-change: transform, opacity;
-}
 .portal-word {
   position: relative; z-index: 1;
-  font-family: "Outfit", var(--font);
+  font-family: var(--font-display);
   font-size: clamp(3.1rem, 12.5vw, 10.5rem);
-  font-weight: 900; letter-spacing: -.02em; line-height: 1;
-  color: var(--ink); white-space: nowrap; user-select: none;
+  font-weight: 800; letter-spacing: -.02em; line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 10px 34px rgba(255, 255, 255, .18);
+  white-space: nowrap; user-select: none;
   transform-origin: var(--pox, 46.5%) 50%;
   transform: scale(var(--pz, 1));
   opacity: var(--po, 1);
@@ -33,12 +27,13 @@
 }
 @media (max-width: 780px) {
   .folder-trio { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px }
-  .portal-section { height: 115vh }
+  .portal-section { height: 135vh; margin-bottom: 0 }
 }
 
 /* Horizontal scroll track untuk Projects -> Education & Experience */
 .h-scroll-wrap {
   position: relative;
+  z-index: 2;
   width: 100%;
 }
 .h-sticky {
@@ -53,32 +48,112 @@
 }
 .h-panel {
   flex: 0 0 auto; border-bottom: 0 !important; padding-block: 12px !important;
-  max-height: calc(100vh - 92px); overflow-y: auto; scrollbar-width: none;
 }
-.h-panel::-webkit-scrollbar { display: none }
 #projects.h-panel {
-  display: flex; align-items: center; gap: clamp(24px, 4vw, 48px);
+  display: flex; align-items: center; gap: clamp(20px, 3vw, 36px);
   max-width: none; margin: 0; padding-inline: 0;
 }
-#projects.h-panel .wide-head {
-  flex: 0 0 min(320px, 78vw); margin-bottom: 0;
+#projects.h-panel .projects-intro {
+  flex: 0 0 min(330px, 82vw); display: flex; flex-direction: column; gap: 16px;
 }
+#projects.h-panel .wide-head { margin-bottom: 0 }
 #projects.h-panel .folder-trio {
-  flex: 0 0 auto; margin: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0;
 }
+#projects.h-panel .folder-trio .folder-peek { max-width: none; height: 96px; margin: 0 }
+#projects.h-panel .folder-trio .folder-tab { width: 46px; height: 15px }
+#projects.h-panel .folder-trio .folder-back { top: 10px }
+#projects.h-panel .folder-trio .folder-sheets { top: 14px; left: 6px; right: 6px; bottom: 14px }
+#projects.h-panel .folder-trio .folder-sheets img { height: 58px }
+#projects.h-panel .folder-trio .folder-front { height: 44px; padding: 6px 8px }
+#projects.h-panel .folder-trio .folder-label { font-size: .64rem }
+#projects.h-panel .folder-trio .folder-count { display: none }
 #projects.h-panel .filters { display: none }
-#projects.h-panel .showcase {
-  display: flex; flex-direction: row; align-items: stretch; gap: 18px;
+#projects.h-panel .showcase[hidden] { display: none }
+
+/* Sistem sorot berurutan 3-3 (Three Blocks In & Out) */
+.blocks-stage {
+  flex: 0 0 clamp(640px, calc(100vw - 420px), 920px);
+  display: flex; flex-direction: column; gap: 14px;
 }
-#projects.h-panel .work {
-  flex: 0 0 min(340px, 80vw);
+.blocks-viewport {
+  position: relative; overflow: hidden; width: 100%; height: 500px;
+  touch-action: pan-y; perspective: 1200px;
 }
-#projects.h-panel .work-feature {
-  flex: 0 0 min(620px, 86vw);
-  grid-template-columns: 1.05fr 1fr;
+.blocks-group {
+  position: absolute; inset: 8px 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 20px); align-items: stretch;
 }
-#projects.h-panel .work.is-open {
-  flex: 0 0 min(780px, 90vw);
+.blocks-group .work {
+  min-width: 0; height: 100%; padding: 16px; gap: 8px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  will-change: transform, opacity, filter;
+}
+.blocks-group .work-feature {
+  grid-column: auto;
+  display: flex; flex-direction: column; gap: 8px; padding: 16px;
+}
+.blocks-group .work-feature .shot { aspect-ratio: 16 / 8.5; width: 100%; flex-shrink: 0 }
+.blocks-group .work-feature .work-body { gap: 7px; flex: 1; justify-content: space-between }
+.blocks-group .work-feature .lottie-feature { width: 38px; height: 38px; border-radius: 11px }
+.blocks-group .work-feature h3 { font-size: 1.12rem }
+.blocks-group .work h3 { font-size: 1.1rem }
+.blocks-group .work p {
+  font-size: .84rem; line-height: 1.44;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.blocks-group .work .tags { gap: 6px; margin: 2px 0 0 }
+.blocks-group .work .tags li { font-size: .72rem; padding: 3px 9px }
+.blocks-group .work .work-actions { gap: 6px 12px }
+.blocks-group .work .btn { min-height: 36px; padding: 0 14px; font-size: .82rem }
+.blocks-group .work .link { min-height: 36px; font-size: .84rem }
+.blocks-group .folder-peek { max-width: 210px; height: 104px; margin: 2px 0 }
+.blocks-group .folder-front { height: 48px; padding: 8px 12px }
+.blocks-group .folder-sheets img { height: 68px }
+
+.blocks-group.in { animation: blocksGroupIn 520ms cubic-bezier(.16, 1, .3, 1) 140ms both }
+.blocks-group.in .work { animation: blocksCardIn 500ms cubic-bezier(.16, 1, .3, 1) both }
+.blocks-group.in .work:nth-child(1) { animation-delay: 140ms }
+.blocks-group.in .work:nth-child(2) { animation-delay: 195ms }
+.blocks-group.in .work:nth-child(3) { animation-delay: 250ms }
+
+.blocks-group.out { animation: blocksGroupOut 260ms cubic-bezier(.4, 0, 1, 1) both; pointer-events: none }
+.blocks-group.out .work { animation: none }
+
+@keyframes blocksGroupIn {
+  from { transform: translateX(32px) scale(.985); opacity: 0 }
+  to { transform: translateX(0) scale(1); opacity: 1 }
+}
+@keyframes blocksCardIn {
+  from { transform: translateY(14px); opacity: 0 }
+  to { transform: translateY(0); opacity: 1 }
+}
+@keyframes blocksGroupOut {
+  from { transform: translateX(0) scale(1); opacity: 1 }
+  to { transform: translateX(-28px) scale(.97); opacity: 0 }
+}
+
+.blocks-controls {
+  display: flex; justify-content: center; align-items: center; gap: 16px;
+}
+.blocks-btn {
+  font: inherit; font-size: .92rem; font-weight: 600; color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, .26);
+  background: rgba(255, 255, 255, .08);
+  border-radius: 999px; padding: 8px 18px; cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.blocks-btn:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .45); transform: scale(1.04) }
+.blocks-dots { display: flex; gap: 7px; align-items: center }
+.blocks-dot {
+  width: 7px; height: 7px; border-radius: 9px; border: 0; padding: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .28); transition: all .35s cubic-bezier(.16, 1, .3, 1);
+}
+.blocks-dot.on { width: 24px; background: var(--ink) }
+
+@media (prefers-reduced-motion: reduce) {
+  .blocks-group, .blocks-group .work { animation-duration: .01ms !important; animation-delay: 0ms !important }
 }
 #education.h-panel {
   display: grid; grid-template-columns: min(260px, 75vw) minmax(min(540px, 86vw), 920px);
@@ -98,8 +173,34 @@
 #education.h-panel .log li p { font-size: .84rem; line-height: 1.45 }
 
 @media (max-width: 860px) {
-  #projects.h-panel .work-feature { flex: 0 0 84vw; grid-template-columns: 1fr }
-  #education.h-panel { grid-template-columns: 86vw; gap: 12px; align-items: start }
+  .h-scroll-wrap { height: auto !important }
+  .h-sticky {
+    position: static; height: auto; overflow: visible;
+    display: block; padding-top: 0;
+  }
+  .h-track {
+    flex-direction: column; align-items: stretch; gap: 36px;
+    padding-inline: var(--pad); transform: none !important;
+  }
+  #projects.h-panel {
+    flex-direction: column; align-items: stretch; gap: 20px;
+  }
+  #projects.h-panel .projects-intro { flex: none; width: 100% }
+  .blocks-stage { flex: none; width: 100% }
+  .blocks-viewport { height: auto; overflow: visible; perspective: none }
+  .blocks-group {
+    position: static; inset: auto;
+    grid-template-columns: 1fr; gap: 14px;
+    animation: none !important;
+  }
+  .blocks-group + .blocks-group { margin-top: 14px }
+  .blocks-group .work { height: auto; padding: 18px; border-radius: 18px; animation: none !important }
+  .blocks-group .work p { -webkit-line-clamp: unset }
+  .blocks-group .folder-peek { max-width: 240px; height: 124px }
+  #education.h-panel {
+    grid-template-columns: 1fr; gap: 16px; align-items: start;
+    padding-right: 0 !important;
+  }
   #education.h-panel .edu-stack { grid-template-columns: 1fr; gap: 14px }
   #education.h-panel .log { grid-template-columns: 1fr }
 }
@@ -290,6 +391,7 @@
 }
 
 h3 {
+  font-family: var(--font-tech);
   font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -.035em;
   line-height: 1.05; margin: 0 0 10px; color: var(--ink);
 }

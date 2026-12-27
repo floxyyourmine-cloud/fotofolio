@@ -1,7 +1,8 @@
 (function () {
   var F = window.Finza;
 
-  // Toggle detail panel dengan efek liquid fill
+  // Toggle detail panel dengan efek liquid fill (modal overlay agar tidak terpotong viewport)
+  var openDetailsModal = null;
   document.querySelectorAll('[data-toggle]').forEach(function (btn) {
     var panel = document.getElementById(btn.getAttribute('data-toggle'));
     if (!panel) return;
@@ -19,66 +20,144 @@
     panel.querySelectorAll('.details-pad dl > *').forEach(function (el, i) {
       el.style.setProperty('--i', Math.min(words, 22) + i * 2);
     });
-    function refresh() { if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh(); }
-    btn.addEventListener('click', function () {
-      var show = !panel.classList.contains('open');
+
+    var modal = document.createElement('div');
+    modal.className = 'details-modal';
+    modal.hidden = true;
+    modal.setAttribute('data-lenis-prevent', '');
+    var box = document.createElement('div');
+    box.className = 'details-modal-box';
+    var head = document.createElement('div');
+    head.className = 'cert-modal-head';
+    var titleEl = document.createElement('strong');
+    var cardTitle = btn.closest('.work') ? btn.closest('.work').querySelector('h3') : null;
+    titleEl.textContent = cardTitle ? cardTitle.textContent.trim() : 'Project Details';
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'cert-close';
+    closeBtn.setAttribute('aria-label', 'Tutup detail proyek');
+    closeBtn.textContent = '✕ Tutup';
+    head.appendChild(titleEl);
+    head.appendChild(closeBtn);
+    box.appendChild(head);
+    box.appendChild(panel);
+    modal.appendChild(box);
+    document.body.appendChild(modal);
+
+    function setDetailsOpen(show) {
       clearTimeout(closeTimer);
-      if (show) { panel.hidden = false; void panel.offsetHeight; panel.classList.add('open'); }
-      else {
+      if (show) {
+        modal.hidden = false;
+        panel.hidden = false;
+        void panel.offsetHeight;
+        panel.classList.add('open');
+        openDetailsModal = function () { setDetailsOpen(false); };
+        if (F.lenis) F.lenis.stop();
+      } else {
         panel.classList.remove('open');
-        closeTimer = setTimeout(function () { if (!panel.classList.contains('open')) panel.hidden = true; }, 900);
+        openDetailsModal = null;
+        if (F.lenis && !openDrawers.length) F.lenis.start();
+        closeTimer = setTimeout(function () {
+          if (!panel.classList.contains('open')) {
+            panel.hidden = true;
+            modal.hidden = true;
+          }
+        }, 500);
       }
-      btn.setAttribute('aria-expanded', show); btn.textContent = show ? 'Hide details' : 'Project details';
-      setTimeout(refresh, 900);
+      btn.setAttribute('aria-expanded', show);
+      btn.textContent = show ? 'Hide details' : 'Project details';
+    }
+
+    btn.addEventListener('click', function () {
+      setDetailsOpen(!panel.classList.contains('open'));
+    });
+    closeBtn.addEventListener('click', function () { setDetailsOpen(false); });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) setDetailsOpen(false);
     });
   });
 
-  // Filter showcase (Semua / Web & Game / Kreasi / Certificates)
-  var chips = document.querySelectorAll('.chip[data-filter]');
-  var works = document.querySelectorAll('#showcase .work');
-  var emptyMsg = document.getElementById('showcase-empty');
-  var showcaseEl = document.getElementById('showcase');
+  // Sistem sorot berurutan 3-3 (Three Blocks In & Out) yang digerakkan oleh scroll
+  var bViewport = document.getElementById('blocks-viewport');
+  var showcaseRoot = document.getElementById('showcase');
+  var bIndex = 0, bOutTimer = 0, bPages = [], bMobileMounted = false;
+  var isMobileLayout = function () { return window.innerWidth <= 860; };
 
-  function applyFilter(f) {
-    if (f === 'prestasi') {
-      var edu = document.getElementById('education');
-      var certBtn = document.querySelector('[data-cert-toggle="cert-drawer"]');
-      var certDrawer = document.getElementById('cert-drawer');
-      if (edu) edu.scrollIntoView({ behavior: F.reduceMotion ? 'auto' : 'smooth', block: 'start' });
-      if (certBtn && certDrawer && certDrawer.hidden) certBtn.click();
-      return;
+  if (bViewport && showcaseRoot) {
+    var allCards = Array.prototype.slice.call(showcaseRoot.children);
+    for (var i = 0; i < allCards.length; i += 3) {
+      bPages.push(allCards.slice(i, i + 3));
     }
-    var shown = 0;
-    chips.forEach(function (c) {
-      var on = c.getAttribute('data-filter') === f;
-      c.classList.toggle('is-on', on);
-      c.setAttribute('aria-pressed', on);
-    });
-    works.forEach(function (w) {
-      var cat = w.getAttribute('data-cat');
-      var ok = f === 'all' || cat === f || (f === 'web' && cat === 'game');
-      w.hidden = !ok;
-      if (ok) { shown++; w.style.opacity = '1'; }
-    });
-    if (emptyMsg) emptyMsg.hidden = shown > 0;
-    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+
+    function mountGroup(pageIdx, cls) {
+      var g = document.createElement('div');
+      g.className = 'blocks-group ' + cls;
+      bPages[pageIdx].forEach(function (card) {
+        card.style.opacity = '1';
+        g.appendChild(card);
+      });
+      return g;
+    }
+
+    function syncBlocksMode() {
+      var mobile = isMobileLayout();
+      if (mobile === bMobileMounted && bViewport.children.length) return;
+      if (bOutTimer) { clearTimeout(bOutTimer); bOutTimer = 0; }
+      bPages.forEach(function (page) {
+        page.forEach(function (card) { showcaseRoot.appendChild(card); });
+      });
+      bViewport.innerHTML = '';
+      if (mobile) {
+        bPages.forEach(function (_, idx) {
+          bViewport.appendChild(mountGroup(idx, ''));
+        });
+      } else {
+        bIndex = 0;
+        bViewport.appendChild(mountGroup(0, 'in'));
+      }
+      bMobileMounted = mobile;
+    }
+
+    function goBlockSlide(nextIdx) {
+      if (isMobileLayout() || nextIdx === bIndex || !bPages[nextIdx]) return;
+      if (bOutTimer) { clearTimeout(bOutTimer); bOutTimer = 0; }
+      bViewport.querySelectorAll('.blocks-group.out').forEach(function (el) { el.remove(); });
+
+      var oldGroup = bViewport.querySelector('.blocks-group');
+      var ghost = null;
+      if (oldGroup) {
+        ghost = oldGroup.cloneNode(true);
+        ghost.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+        ghost.classList.remove('in');
+        ghost.classList.add('out');
+        bPages[bIndex].forEach(function (card) { showcaseRoot.appendChild(card); });
+        oldGroup.remove();
+        bViewport.appendChild(ghost);
+      }
+      var incoming = mountGroup(nextIdx, 'in');
+      bViewport.appendChild(incoming);
+      bIndex = nextIdx;
+      bOutTimer = setTimeout(function () {
+        if (ghost && ghost.parentNode) ghost.remove();
+        bOutTimer = 0;
+      }, 280);
+    }
+
+    syncBlocksMode();
   }
 
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      applyFilter(chip.getAttribute('data-filter'));
-    });
-  });
-
+  // Klik 3 folder di Projects langsung lompat ke grup/bagian terkait
   document.querySelectorAll('[data-filter-jump]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var f = btn.getAttribute('data-filter-jump');
-      var targetEl = null;
-      if (f === 'web') targetEl = document.querySelector('#showcase .work[data-cat="game"]');
-      else if (f === 'kreasi') targetEl = document.querySelector('#showcase .work[data-cat="kreasi"]');
-      else if (f === 'prestasi') targetEl = document.getElementById('education');
-
-      if (f === 'kreasi') {
+      if (f === 'web') {
+        if (!isMobileLayout() && hWrap) {
+          var wrapTop = hWrap.getBoundingClientRect().top + window.pageYOffset;
+          if (F.lenis && F.lenis.scrollTo) F.lenis.scrollTo(wrapTop, { duration: 0.7 });
+          else window.scrollTo({ top: wrapTop, behavior: F.reduceMotion ? 'auto' : 'smooth' });
+        }
+        if (typeof goBlockSlide === 'function') goBlockSlide(0);
+      } else if (f === 'kreasi') {
         var kBtn = document.querySelector('[data-cert-toggle="kreasi-drawer"]');
         var kDrawer = document.getElementById('kreasi-drawer');
         if (kBtn && kDrawer && kDrawer.hidden) kBtn.click();
@@ -86,18 +165,6 @@
         var cBtn = document.querySelector('[data-cert-toggle="cert-drawer"]');
         var cDrawer = document.getElementById('cert-drawer');
         if (cBtn && cDrawer && cDrawer.hidden) cBtn.click();
-      }
-
-      if (hWrap && hTrack && targetEl) {
-        syncHScrollSize();
-        var wrapTop = hWrap.getBoundingClientRect().top + window.pageYOffset;
-        var targetX = Math.min(hMaxX, Math.max(0, targetEl.offsetLeft - 40));
-        var destY = wrapTop + targetX;
-        if (window.Finza && window.Finza.lenis && window.Finza.lenis.scrollTo) {
-          window.Finza.lenis.scrollTo(destY, { duration: 1.0 });
-        } else {
-          window.scrollTo({ top: destY, behavior: F.reduceMotion ? 'auto' : 'smooth' });
-        }
       }
     });
   });
@@ -120,8 +187,8 @@
     };
 
     var applyTheme = function () {
-      themeInverted = !themeInverted;
       var nextLight = !rootEl.classList.contains('light');
+      themeInverted = portalInBottom ? !nextLight : nextLight;
       rootEl.classList.toggle('light', nextLight);
       try { localStorage.setItem('finza-theme', themeInverted ? 'light' : 'dark'); } catch (e) { }
       syncThemeBtn();
@@ -143,7 +210,7 @@
       transition.ready.then(function () {
         document.documentElement.animate(
           { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + endRadius + 'px at ' + x + 'px ' + y + 'px)'] },
-          { duration: 680, easing: 'cubic-bezier(.22, 1, .36, 1)', pseudoElement: '::view-transition-new(root)' }
+          { duration: 780, easing: 'cubic-bezier(.16, 1, .3, 1)', pseudoElement: '::view-transition-new(root)' }
         );
       });
     });
@@ -162,8 +229,10 @@
     }
     if (open) {
       if (openDrawers.indexOf(drawer) < 0) openDrawers.push(drawer);
+      if (F.lenis) F.lenis.stop();
     } else {
       openDrawers = openDrawers.filter(function (d) { return d !== drawer; });
+      if (F.lenis && !openDrawers.length && !openDetailsModal) F.lenis.start();
     }
   }
 
@@ -172,6 +241,7 @@
     var drawer = document.getElementById(id);
     if (!drawer) return;
     btn.setAttribute('data-closed-label', btn.textContent);
+    drawer.setAttribute('data-lenis-prevent', '');
     // Pindahkan ke document.body agar position: fixed bebas dari transform .h-track
     document.body.appendChild(drawer);
 
@@ -192,10 +262,13 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && openDrawers.length) {
-      var last = openDrawers[openDrawers.length - 1];
-      var btn = document.querySelector('[data-cert-toggle="' + last.id + '"]');
-      setDrawerState(last, btn, false);
+    if (e.key === 'Escape') {
+      if (openDetailsModal) { openDetailsModal(); return; }
+      if (openDrawers.length) {
+        var last = openDrawers[openDrawers.length - 1];
+        var btn = document.querySelector('[data-cert-toggle="' + last.id + '"]');
+        setDrawerState(last, btn, false);
+      }
     }
   });
 
@@ -274,29 +347,45 @@
     barObs.observe(skillBars);
   }
 
-  // Horizontal scroll track untuk Projects -> Education & Experience
+  // Horizontal scroll track untuk Projects (dengan slide 3-3 otomatis saat scroll) -> Education & Experience
   var hWrap = document.getElementById('h-scroll-wrap');
   var hTrack = document.getElementById('h-track');
-  var hMaxX = 0, hCurX = 0, hTargetX = 0, hRaf = 0;
+  var hPauseSpan = 0, hMaxX = 0, hTotalScroll = 0, hRaf = 0;
 
   function syncHScrollSize() {
     if (!hWrap || !hTrack) return;
+    if (typeof syncBlocksMode === 'function') syncBlocksMode();
+    if (isMobileLayout()) {
+      hPauseSpan = 0; hMaxX = 0; hTotalScroll = 0;
+      hWrap.style.height = '';
+      hTrack.style.transform = '';
+      return;
+    }
+    hPauseSpan = bPages.length > 1 ? 560 : 0;
     hMaxX = Math.max(0, hTrack.scrollWidth - window.innerWidth);
-    hWrap.style.height = (window.innerHeight + hMaxX) + 'px';
+    hTotalScroll = hPauseSpan + hMaxX;
+    hWrap.style.height = (window.innerHeight + hTotalScroll) + 'px';
   }
 
   function renderHScroll() {
     hRaf = 0;
-    if (!hWrap || !hTrack) return;
+    if (!hWrap || !hTrack || isMobileLayout()) return;
     var rect = hWrap.getBoundingClientRect();
-    var p = hMaxX > 0 ? Math.min(1, Math.max(0, -rect.top / hMaxX)) : 0;
-    hTargetX = p * hMaxX;
-    hCurX += (hTargetX - hCurX) * 0.14;
-    if (Math.abs(hTargetX - hCurX) < 0.4) hCurX = hTargetX;
-    hTrack.style.transform = 'translate3d(' + (-hCurX).toFixed(1) + 'px, 0, 0)';
-    if (Math.abs(hTargetX - hCurX) > 0.4) {
-      hRaf = requestAnimationFrame(renderHScroll);
+    var scrolled = Math.min(hTotalScroll, Math.max(0, -rect.top));
+    var tx;
+    if (scrolled < hPauseSpan) {
+      // Tetap di posisi Projects agar perpindahan slide 3-3 (Slide 1 -> Slide 2) terlihat jelas saat di-scroll
+      tx = 0;
+      if (typeof goBlockSlide === 'function' && bPages.length > 1) {
+        var stageP = scrolled / hPauseSpan;
+        var targetPage = stageP >= 0.45 ? 1 : 0;
+        goBlockSlide(targetPage);
+      }
+    } else {
+      tx = -(scrolled - hPauseSpan);
+      if (typeof goBlockSlide === 'function' && bPages.length > 1) goBlockSlide(bPages.length - 1);
     }
+    hTrack.style.transform = 'translate3d(' + tx.toFixed(1) + 'px, 0, 0)';
   }
 
   function updateHScroll() {
@@ -305,8 +394,9 @@
 
   if (hWrap && hTrack) {
     syncHScrollSize();
-    window.addEventListener('resize', function () { syncHScrollSize(); updateHScroll(); }, { passive: true });
-    window.addEventListener('load', syncHScrollSize, { passive: true });
+    renderHScroll();
+    window.addEventListener('resize', function () { syncHScrollSize(); renderHScroll(); }, { passive: true });
+    window.addEventListener('load', function () { syncHScrollSize(); renderHScroll(); }, { passive: true });
     window.addEventListener('scroll', updateHScroll, { passive: true });
   }
 
@@ -319,7 +409,7 @@
       if (!target) return;
       e.preventDefault();
       var scrollTopY = null;
-      if (hWrap && hTrack && (id === '#projects' || id === '#education')) {
+      if (hWrap && hTrack && !isMobileLayout() && (id === '#projects' || id === '#education')) {
         syncHScrollSize();
         var wrapTop = hWrap.getBoundingClientRect().top + window.pageYOffset;
         if (id === '#projects') {
@@ -327,7 +417,7 @@
         } else {
           var eduEl = document.getElementById('education');
           var eduX = eduEl ? Math.min(hMaxX, eduEl.offsetLeft - 24) : hMaxX;
-          scrollTopY = wrapTop + Math.max(0, eduX);
+          scrollTopY = wrapTop + hPauseSpan + Math.max(0, eduX);
         }
       }
       if (window.Finza && window.Finza.lenis && window.Finza.lenis.scrollTo) {
@@ -340,18 +430,16 @@
     });
   });
 
-  // Transisi zoom-through PORTOFOLIO hanya saat scroll -> mengarah ke sisi putih & ubah tema jadi putih
+  // Transisi zoom-through PORTOFOLIO hanya saat scroll -> huruf O membesar memenuhi layar & ubah tema
   var portalSec = document.getElementById('portfolio-portal');
   var portalWord = document.getElementById('portal-word');
   var portalO = document.getElementById('portal-o');
-  var portalWhite = document.getElementById('portal-white');
   if (portalSec && portalWord && !F.reduceMotion) {
     var portalRaf = 0;
     var rootNode = document.documentElement;
     var themeToggleBtn = document.getElementById('theme-toggle');
     var themeLbl = themeToggleBtn ? themeToggleBtn.querySelector('.theme-label') : null;
     var themeMetaTag = document.querySelector('meta[name="theme-color"]');
-    var portalLightActive = false;
 
     var setPortalTheme = function (isWhite) {
       if (rootNode.classList.contains('light') === isWhite) return;
@@ -366,55 +454,31 @@
 
     var syncOrigin = function () {
       if (!portalO) return;
-      var wRect = portalWord.getBoundingClientRect();
-      var oRect = portalO.getBoundingClientRect();
-      if (wRect.width > 0) {
-        // Arahkan zoom ke sisi kanan huruf O (tepat di garis putih huruf O)
-        var ox = ((oRect.left + oRect.width * 0.82 - wRect.left) / wRect.width) * 100;
-        var oxPx = oRect.left + oRect.width * 0.82;
+      var wW = portalWord.offsetWidth;
+      if (wW > 0) {
+        // Pakai offsetLeft/offsetWidth agar akurat meski sedang di-scale, tepat di tengah garis kanan huruf O
+        var ox = ((portalO.offsetLeft + portalO.offsetWidth * 0.84) / wW) * 100;
         portalWord.style.setProperty('--pox', ox.toFixed(2) + '%');
-        if (portalWhite) portalWhite.style.setProperty('--pox', oxPx.toFixed(1) + 'px');
       }
     };
-
-    var smoothP = 0;
-    var targetP = 0;
 
     var renderPortal = function () {
       portalRaf = 0;
       var rect = portalSec.getBoundingClientRect();
       var span = Math.max(1, portalSec.offsetHeight - window.innerHeight);
-      targetP = Math.min(1, Math.max(0, -rect.top / span));
-      smoothP += (targetP - smoothP) * 0.12;
-      if (Math.abs(targetP - smoothP) < 0.001) smoothP = targetP;
-
-      var p = smoothP;
-      var scale = 1 + Math.pow(p, 2.25) * 24;
-      var opacity = p < 0.7 ? 1 : Math.max(0, 1 - (p - 0.7) / 0.22);
-
-      // Lingkaran putih/hitam mengembang halus dari sisi huruf O
-      var wp = Math.max(0, (p - 0.32) / 0.48);
-      var maxDiam = Math.hypot(window.innerWidth, window.innerHeight) / 12;
-      var whiteScale = Math.pow(Math.min(1, wp), 1.85) * maxDiam;
-      var whiteOpacity = p < 0.32 ? 0 : (p > 0.86 ? Math.max(0, 1 - (p - 0.86) / 0.14) : Math.min(1, wp * 2.2));
+      var p = Math.min(1, Math.max(0, -rect.top / span));
+      var scale = 1 + Math.pow(p, 2.2) * 160;
+      var opacity = p < 0.83 ? 1 : Math.max(0, 1 - (p - 0.83) / 0.15);
 
       portalWord.style.setProperty('--pz', scale.toFixed(3));
       portalWord.style.setProperty('--po', opacity.toFixed(3));
-      if (portalWhite) {
-        portalWhite.style.setProperty('--pw', whiteScale.toFixed(2));
-        portalWhite.style.setProperty('--pwo', whiteOpacity.toFixed(3));
-      }
 
-      if (p >= 0.74) {
+      if (p >= 0.80) {
         portalInBottom = true;
         setPortalTheme(!themeInverted);
       } else if (p < 0.42 && rect.top > -span * 0.42) {
         portalInBottom = false;
         setPortalTheme(themeInverted);
-      }
-
-      if (Math.abs(targetP - smoothP) > 0.001) {
-        portalRaf = requestAnimationFrame(renderPortal);
       }
     };
 
@@ -423,6 +487,10 @@
     };
 
     syncOrigin();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncOrigin);
+    }
+    window.addEventListener('load', syncOrigin, { passive: true });
     window.addEventListener('resize', syncOrigin, { passive: true });
     window.addEventListener('scroll', updatePortal, { passive: true });
     renderPortal();

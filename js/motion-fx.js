@@ -8,7 +8,7 @@
     if (!('IntersectionObserver' in window)) return;
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { en.target.classList.toggle('is-in', en.isIntersecting); });
-    }, { threshold: 0.05 });
+    }, { threshold: 0.02 });
 
     document.querySelectorAll('.quote-card, #contact .contact-form').forEach(function (el) {
       el.classList.add('fx-reveal'); obs.observe(el);
@@ -29,13 +29,13 @@
     var animate = Motion.animate, inView = Motion.inView, stagger = Motion.stagger;
     var canHover = !window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    // Contact & Quote muncul dari bawah
+    // Contact & Quote muncul dari bawah (animasi in & out saat masuk/keluar layar)
     document.querySelectorAll('.quote-card, #contact .contact-form').forEach(function (card) {
       card.style.opacity = '0';
       inView(card, function () {
         animate(card, { opacity: [0, 1], y: [28, 0] }, { duration: 0.6, easing: [0.22, 1, 0.36, 1] });
         return function () { animate(card, { opacity: 0, y: 28 }, { duration: 0.3, easing: 'ease-in' }); };
-      }, { amount: 0.08 });
+      }, { amount: 0.02 });
     });
 
     ['.contacts', '.skills-grid'].forEach(function (sel) {
@@ -46,7 +46,7 @@
         inView(list, function () {
           animate(items, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, delay: stagger(0.06), easing: [0.22, 1, 0.36, 1] });
           return function () { animate(items, { opacity: 0, y: 18 }, { duration: 0.25, easing: 'ease-in' }); };
-        }, { amount: 0.1 });
+        }, { amount: 0.02 });
       });
     });
 

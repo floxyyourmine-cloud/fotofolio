@@ -21,6 +21,7 @@
     });
   }
   document.querySelectorAll('h1, h2, h3').forEach(function (h) {
+    if (h.tagName === 'H3' && h.closest('.work, #showcase, .blocks-stage')) return;
     splitWords(h);
     if (h.tagName !== 'H1') pendingHeadings.push(h);
   });
@@ -28,9 +29,20 @@
   function cssArm() {
     if ('IntersectionObserver' in window) {
       var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { en.target.querySelectorAll('.word').forEach(function (w) { w.classList.toggle('is-in', en.isIntersecting); }); });
-      }, { threshold: 0.05 });
-      pendingHeadings.forEach(function (h) { obs.observe(h); });
+        entries.forEach(function (en) {
+          var words = en.target.querySelectorAll('.word');
+          words.forEach(function (w) { w.classList.toggle('is-in', en.isIntersecting); });
+        });
+      }, { threshold: 0.02 });
+      pendingHeadings.forEach(function (h) {
+        var trg = h.closest('.h-panel') ? (document.getElementById('h-scroll-wrap') || h) : (h.closest('.section') || h);
+        if (trg !== h) {
+          // Observe section wrapper agar judul sticky tidak out di tengah
+          h.querySelectorAll('.word').forEach(function (w) { w.classList.add('is-in'); });
+        } else {
+          obs.observe(h);
+        }
+      });
     } else {
       pendingHeadings.forEach(function (h) { h.querySelectorAll('.word').forEach(function (w) { w.classList.add('is-in'); }); });
     }
@@ -49,9 +61,11 @@
   function gsapArm() {
     pendingHeadings.forEach(function (h) {
       var w = h.querySelectorAll('.word');
-      if (w.length) gsap.fromTo(w, { yPercent: 110, opacity: 0 }, {
+      if (!w.length) return;
+      var trg = h.closest('.h-panel') ? (document.getElementById('h-scroll-wrap') || h) : (h.closest('.section') || h);
+      gsap.fromTo(w, { yPercent: 110, opacity: 0 }, {
         yPercent: 0, opacity: 1, duration: 0.65, ease: 'power3.out', stagger: 0.055,
-        scrollTrigger: { trigger: h, start: 'top 88%', end: 'bottom 8%', toggleActions: 'play reverse play reverse' }
+        scrollTrigger: { trigger: trg, start: 'top 88%', end: 'bottom 12%', toggleActions: 'play reverse play reverse' }
       });
     });
     pendingHeadings = [];

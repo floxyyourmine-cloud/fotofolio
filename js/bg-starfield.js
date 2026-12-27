@@ -4,19 +4,39 @@
 
   F.registerPageInit(function () {
     // Vanta.js FOG deep-space nebula (hanya di desktop, dimuat on-demand)
+    var vantaFx = null;
+    function syncVantaTheme() {
+      if (!vantaFx || !vantaFx.setOptions) return;
+      var light = document.documentElement.classList.contains('light');
+      vantaFx.setOptions(light ? {
+        highlightColor: 0xffffff, midtoneColor: 0xd8dce8,
+        lowlightColor: 0xc5cbd8, baseColor: 0xe9ecf4
+      } : {
+        highlightColor: 0x36363e, midtoneColor: 0x1a1a20,
+        lowlightColor: 0x0a0a0d, baseColor: 0x040406
+      });
+    }
     if (!F.lite) {
       F.loadScript('https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js', function () {
         F.loadScript('https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js', function () {
           if (typeof VANTA === 'undefined' || !VANTA.FOG) return;
           try {
-            VANTA.FOG({
+            var light = document.documentElement.classList.contains('light');
+            vantaFx = VANTA.FOG({
               el: '#vanta-bg', mouseControls: true, touchControls: false, gyroControls: false,
-              minHeight: 200, minWidth: 200, highlightColor: 0x36363e, midtoneColor: 0x1a1a20,
-              lowlightColor: 0x0a0a0d, baseColor: 0x040406, blurFactor: 0.65, speed: 0.9, zoom: 1.1
+              minHeight: 200, minWidth: 200,
+              highlightColor: light ? 0xffffff : 0x36363e,
+              midtoneColor: light ? 0xd8dce8 : 0x1a1a20,
+              lowlightColor: light ? 0xc5cbd8 : 0x0a0a0d,
+              baseColor: light ? 0xe9ecf4 : 0x040406,
+              blurFactor: 0.65, speed: 0.9, zoom: 1.1
             });
           } catch (e) { }
         });
       });
+      if ('MutationObserver' in window) {
+        new MutationObserver(syncVantaTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      }
     }
 
     // Twinkling cosmic starfield overlay

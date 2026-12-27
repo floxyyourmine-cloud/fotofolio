@@ -25,12 +25,18 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C100 0 200 0 300 20 S500 40 600 20 S800 0 900 20 S1100 40 1200 20 V40 H0Z' fill='white' fill-opacity='0.12'/%3E%3Cpath d='M0 20 C100 0 200 0 300 20 S500 40 600 20 S800 0 900 20 S1100 40 1200 20' fill='none' stroke='white' stroke-opacity='0.65' stroke-width='1.6'/%3E%3C/svg%3E");
 }
 
-.work-feature .details.open .liquid .l1 { transform: translateY(0) }
-.work-feature .details.open .liquid .l2 { transform: translateY(0); transition-delay: .12s }
-.work-feature .details.open .liquid .l3 { transform: translateY(0); transition-delay: .24s }
-.work-feature .details.open .liquid .l1::before { transform: scaleY(.6); animation: wave-a 5s linear infinite }
-.work-feature .details.open .liquid .l2::before { transform: scaleY(.6); animation: wave-b 3.6s linear infinite }
-.work-feature .details.open .liquid .l3::before { transform: scaleY(.6); animation: wave-a 2.6s linear infinite }
+.work-feature .details.open .liquid .l1,
+.details-modal .details.open .liquid .l1 { transform: translateY(0) }
+.work-feature .details.open .liquid .l2,
+.details-modal .details.open .liquid .l2 { transform: translateY(0); transition-delay: .12s }
+.work-feature .details.open .liquid .l3,
+.details-modal .details.open .liquid .l3 { transform: translateY(0); transition-delay: .24s }
+.work-feature .details.open .liquid .l1::before,
+.details-modal .details.open .liquid .l1::before { transform: scaleY(.6); animation: wave-a 5s linear infinite }
+.work-feature .details.open .liquid .l2::before,
+.details-modal .details.open .liquid .l2::before { transform: scaleY(.6); animation: wave-b 3.6s linear infinite }
+.work-feature .details.open .liquid .l3::before,
+.details-modal .details.open .liquid .l3::before { transform: scaleY(.6); animation: wave-a 2.6s linear infinite }
 
 @keyframes wave-a { from { translate: 0 0 } to { translate: -600px 0 } }
 @keyframes wave-b { from { translate: -600px 0 } to { translate: 0 0 } }
@@ -45,8 +51,10 @@
   background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .22) 50%, transparent 62%);
   transform: translateX(-110%);
 }
-.work-feature .details.open .liquid::before { opacity: 1 }
-.work-feature .details.open .liquid::after { transform: translateX(110%); transition: transform 1.8s cubic-bezier(.4, 0, .2, 1) 1s }
+.work-feature .details.open .liquid::before,
+.details-modal .details.open .liquid::before { opacity: 1 }
+.work-feature .details.open .liquid::after,
+.details-modal .details.open .liquid::after { transform: translateX(110%); transition: transform 1.8s cubic-bezier(.4, 0, .2, 1) 1s }
 
 .liquid i {
   position: absolute; bottom: -16px; width: 8px; height: 8px; border-radius: 50%;
@@ -61,14 +69,22 @@
 .liquid i:nth-of-type(6) { left: 74%; width: 13px; height: 13px }
 .liquid i:nth-of-type(7) { left: 85%; width: 6px; height: 6px }
 .liquid i:nth-of-type(8) { left: 94%; width: 9px; height: 9px }
-.work-feature .details.open .liquid i { animation: bubble 2.2s ease-in 1 both }
-.work-feature .details.open .liquid i:nth-of-type(2) { animation-delay: .2s }
-.work-feature .details.open .liquid i:nth-of-type(3) { animation-delay: .4s }
-.work-feature .details.open .liquid i:nth-of-type(4) { animation-delay: .1s }
-.work-feature .details.open .liquid i:nth-of-type(5) { animation-delay: .5s }
-.work-feature .details.open .liquid i:nth-of-type(6) { animation-delay: .3s }
-.work-feature .details.open .liquid i:nth-of-type(7) { animation-delay: .6s }
-.work-feature .details.open .liquid i:nth-of-type(8) { animation-delay: .15s }
+.work-feature .details.open .liquid i,
+.details-modal .details.open .liquid i { animation: bubble 2.2s ease-in 1 both }
+.work-feature .details.open .liquid i:nth-of-type(2),
+.details-modal .details.open .liquid i:nth-of-type(2) { animation-delay: .2s }
+.work-feature .details.open .liquid i:nth-of-type(3),
+.details-modal .details.open .liquid i:nth-of-type(3) { animation-delay: .4s }
+.work-feature .details.open .liquid i:nth-of-type(4),
+.details-modal .details.open .liquid i:nth-of-type(4) { animation-delay: .1s }
+.work-feature .details.open .liquid i:nth-of-type(5),
+.details-modal .details.open .liquid i:nth-of-type(5) { animation-delay: .5s }
+.work-feature .details.open .liquid i:nth-of-type(6),
+.details-modal .details.open .liquid i:nth-of-type(6) { animation-delay: .3s }
+.work-feature .details.open .liquid i:nth-of-type(7),
+.details-modal .details.open .liquid i:nth-of-type(7) { animation-delay: .6s }
+.work-feature .details.open .liquid i:nth-of-type(8),
+.details-modal .details.open .liquid i:nth-of-type(8) { animation-delay: .15s }
 @keyframes bubble {
   0% { transform: translate(0, 0) scale(.6); opacity: 0 }
   15% { opacity: .9 }
