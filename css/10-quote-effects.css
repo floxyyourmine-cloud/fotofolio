@@ -46,7 +46,7 @@
 
 /* Word-by-word heading reveal & parallax */
 .word-wrap { display: inline-block; overflow: hidden; vertical-align: bottom }
-.word { display: inline-block; will-change: transform, opacity }
+.word { display: inline-block }
 .lite .word {
   transform: translateY(110%); opacity: 0;
   transition: transform .55s cubic-bezier(.22, 1, .36, 1) calc(var(--wi, 0) * 45ms), opacity .45s ease calc(var(--wi, 0) * 45ms);
@@ -62,7 +62,7 @@
 .fx-reveal.fx-side:nth-child(even) { transform: translateX(-42px) }
 .fx-reveal.is-in { opacity: 1; transform: none }
 
-.portrait-card, .hero-text { translate: 0 var(--py, 0px); will-change: translate }
+.portrait-card, .hero-text { translate: 0 var(--py, 0px) }
 .shot { position: relative; aspect-ratio: 16/9 }
 .shot img { position: absolute; left: 0; top: -9%; width: 100%; height: 118%; aspect-ratio: auto; translate: 0 var(--py, 0%) }
 

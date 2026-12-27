@@ -46,8 +46,9 @@
     var stars = [], starCount = F.lite ? 45 : (window.innerWidth < 640 ? 90 : 150);
     var lastFrame = 0, lastW = 0, rafId = 0;
 
+    var minFrameMs = F.lite ? 32 : 15;
     function resizeStars() {
-      var dpr = F.lite ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      var dpr = F.lite ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
       starCanvas.width = window.innerWidth * dpr;
       starCanvas.height = window.innerHeight * dpr;
       sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -66,18 +67,20 @@
 
     function drawStars(t) {
       if (document.hidden) { rafId = 0; return; }
-      if (F.lite && t - lastFrame < 33) { rafId = requestAnimationFrame(drawStars); return; }
+      if (t - lastFrame < minFrameMs) { rafId = requestAnimationFrame(drawStars); return; }
       lastFrame = t;
       sctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       var isLight = document.documentElement.classList.contains('light');
       var scrollY = F.lite ? 0 : (window.pageYOffset || 0), viewH = window.innerHeight;
+      var cMain = isLight ? '12,12,16' : '255,255,255';
+      var cTint = isLight ? '55,55,66' : '212,212,216';
       for (var i = 0; i < stars.length; i++) {
         var st = stars[i];
         st.y -= st.drift;
         if (st.y < -4) st.y = viewH + 4;
         var py = (((st.y - scrollY * st.r * 0.07) % viewH) + viewH) % viewH;
         var alpha = st.a * (0.55 + 0.45 * Math.sin(t * st.speed + st.phase));
-        var rgb = isLight ? (i % 5 === 0 ? '55,55,66' : '12,12,16') : st.tint;
+        var rgb = (i % 5 === 0) ? cTint : cMain;
         sctx.beginPath(); sctx.arc(st.x, py, st.r, 0, Math.PI * 2);
         sctx.fillStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
         sctx.fill();
