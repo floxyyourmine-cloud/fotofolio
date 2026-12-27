@@ -427,6 +427,18 @@
     window.addEventListener('resize', function () { syncHScrollSize(); renderHScroll(); }, { passive: true });
     window.addEventListener('load', function () { syncHScrollSize(); renderHScroll(); }, { passive: true });
     window.addEventListener('scroll', updateHScroll, { passive: true });
+
+    var projectsPanel = document.getElementById('projects');
+    if (projectsPanel) {
+      if (!F.reduceMotion && 'IntersectionObserver' in window) {
+        var projObs = new IntersectionObserver(function (entries) {
+          projectsPanel.classList.toggle('is-in', entries[0].isIntersecting);
+        }, { threshold: 0.06 });
+        projObs.observe(hWrap);
+      } else {
+        projectsPanel.classList.add('is-in');
+      }
+    }
   }
 
   // Smooth scroll saat klik link navigasi antar section (termasuk panel di dalam track horizontal)
